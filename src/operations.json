@@ -553,7 +553,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Preferred ZIP codes (dedicated/inbound), used when an area code is not specified."
+            "description": "Preferred 5-digit ZIP codes (dedicated/inbound), one per line, matched to lines by position like `area_codes`. A line with a ZIP code is never assigned automatically: it opens a provisioning ticket for a number in that ZIP."
           },
           "custom_requests": {
             "type": "array",
