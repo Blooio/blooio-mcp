@@ -488,7 +488,7 @@
     {
       "name": "purchase_blooio_numbers",
       "operationId": "purchaseBlooioNumbers",
-      "description": "Purchase Blooio numbers\n\nPurchase one or more Blooio lines. Purchases are asynchronous and billable: the call charges the organization's credit balance, then its default payment method, and returns a `purchase_id`; the lines are provisioned when Stripe confirms the invoice, at which point a `number.purchase.completed` webhook fires (or `number.purchase.failed`). A card requiring 3DS/SCA returns `status: action_required` with an `action_url`, and also emits `number.purchase.action_required`.",
+      "description": "Purchase Blooio numbers\n\nPurchase one or more Blooio lines. Purchases are asynchronous and billable: the call charges the organization's credit balance, then its default payment method immediately (including on first subscriptions), and returns a `purchase_id`; the lines are provisioned when Stripe confirms the invoice, at which point a `number.purchase.completed` webhook fires (or `number.purchase.failed`). Only cards that genuinely require 3DS/SCA return `status: action_required` with an `action_url` and emit `number.purchase.action_required`.",
       "annotations": {
         "title": "Purchase Blooio numbers",
         "readOnlyHint": false,
@@ -553,7 +553,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Preferred 5-digit ZIP codes (dedicated/inbound), one per line, matched to lines by position like `area_codes`. A line with a ZIP code is never assigned automatically: it opens a provisioning ticket for a number in that ZIP."
+            "description": "Preferred 5-digit ZIP codes (dedicated/inbound), one per line, matched to lines by position like `area_codes`. A line with a ZIP code is never assigned automatically: it is charged the one-time custom fee and opens a provisioning ticket for a number in that ZIP."
           },
           "custom_requests": {
             "type": "array",
@@ -6520,6 +6520,48 @@
         "required": [
           "products"
         ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_number_purchases",
+      "operationId": "listNumberPurchases",
+      "description": "List number purchases\n\nList the organization's SMS and Voice number purchases, newest first. Filter with `status=provisioning` to find orders still settling with the carrier. OAuth apps need `numbers:read`.",
+      "annotations": {
+        "title": "List number purchases",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "method": "GET",
+      "path": "/numbers/purchases",
+      "pathParams": [],
+      "queryParams": [
+        "status",
+        "limit"
+      ],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "provisioning",
+              "completed",
+              "failed"
+            ],
+            "description": "Filter by purchase status (`provisioning`, `completed`, or `failed`)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50,
+            "description": "Maximum number of items to return per page. Must be between 1 and 200; defaults to 50. Combine with `cursor` to paginate."
+          }
+        },
         "additionalProperties": false
       }
     },
