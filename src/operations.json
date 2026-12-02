@@ -6118,7 +6118,7 @@
     {
       "name": "lookup_phone_number",
       "operationId": "lookupPhoneNumber",
-      "description": "Look up a phone number\n\nParses a phone number: its formats, country, numbering-plan type, and for a North American number, its area code's location. Free without `enrich`. With `enrich`, also looks the number up on the phone network for the data sets named, and bills the lookup as usage on the organization's usage invoice: a charge for the lookup, which answers `portability`, plus one for each other data set named; see [pricing](https://docs.blooio.com/reference/v4/phone-numbers/lookupPhoneNumber#pricing). A number that isn't valid isn't looked up or billed. Requires an enterprise plan.",
+      "description": "Look up a phone number\n\nParses a phone number: its formats, country, numbering-plan type, and for a North American number, its area code's location. Free without `enrich`. With `enrich`, also looks the number up on the phone network for the data sets named, and deducts the lookup in real time from your organization's prepaid account credit: a charge for the lookup, which answers `portability`, plus one for each other data set named; see [pricing](https://docs.blooio.com/reference/v4/phone-numbers/lookupPhoneNumber#pricing). A number that isn't valid isn't looked up or billed. Requires an enterprise plan and positive account credit (`402 insufficient_credit` when balance is $0).",
       "annotations": {
         "title": "Look up a phone number",
         "readOnlyHint": true,
