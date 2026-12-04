@@ -1,5 +1,5 @@
 {
-  "api_version": "4.0.0-beta",
+  "api_version": "4.0",
   "server": "https://api.blooio.com/v4",
   "operations": [
     {
