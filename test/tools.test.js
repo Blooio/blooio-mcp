@@ -45,6 +45,38 @@ test("operations.json matches the backend OpenAPI spec", { skip: !existsSync(MON
   );
 });
 
+test("flagged tools advertise their real side effects", { skip: !existsSync(MONOREPO_SPEC) }, () => {
+  const spec = JSON.parse(readFileSync(MONOREPO_SPEC, "utf8"));
+  const byName = new Map(
+    compileOperations(spec).operations.map((operation) => [operation.name, operation]),
+  );
+  const destructive = [
+    "update_contact_card",
+    "update_channel_profile",
+    "update_priority",
+    "merge_contact",
+    "rotate_webhook_secret",
+    "update_number",
+    "update_ten_dlc_campaign",
+    "update_rcs_sender",
+    "cancel_rcs_change",
+    "hangup_call",
+  ];
+  for (const name of destructive) {
+    assert.equal(byName.get(name).annotations.readOnlyHint, false, name);
+    assert.equal(byName.get(name).annotations.destructiveHint, true, name);
+  }
+
+  const lookup = byName.get("lookup_phone_number").annotations;
+  assert.equal(lookup.readOnlyHint, false);
+  assert.equal(lookup.destructiveHint, false);
+
+  assert.equal(byName.get("list_chats").annotations.readOnlyHint, true);
+  assert.equal(byName.get("list_chats").annotations.destructiveHint, false);
+  assert.equal(byName.get("send_message").annotations.readOnlyHint, false);
+  assert.equal(byName.get("send_message").annotations.destructiveHint, false);
+});
+
 test("send_message keeps its 4.0 arguments, including idempotencyKey", () => {
   const req = buildRequest(op("send_message"), {
     to: "+15551234567",

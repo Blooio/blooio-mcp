@@ -150,6 +150,21 @@ function compileBody(op, resolveSchema) {
   );
 }
 
+// Overwrite, cancellation, secret invalidation, and ending a call are destructive
+// even though none of these operations is a DELETE.
+const DESTRUCTIVE_TOOLS = new Set([
+  "update_contact_card",
+  "update_channel_profile",
+  "update_priority",
+  "merge_contact",
+  "rotate_webhook_secret",
+  "update_number",
+  "update_ten_dlc_campaign",
+  "update_rcs_sender",
+  "cancel_rcs_change",
+  "hangup_call",
+]);
+
 function annotationsFor(method, summary) {
   const readOnly = method === "get";
   return {
@@ -210,11 +225,17 @@ function compileOperation(path, method, op, pathItem, resolver) {
     .filter(Boolean)
     .join("\n\n");
 
+  const name = TOOL_NAME_OVERRIDES[op.operationId] || snake(op.operationId);
+  const annotations = annotationsFor(method, op.summary);
+  if (DESTRUCTIVE_TOOLS.has(name)) annotations.destructiveHint = true;
+  // enrich bills prepaid credit, so this GET is not read-only.
+  if (name === "lookup_phone_number") annotations.readOnlyHint = false;
+
   return {
-    name: TOOL_NAME_OVERRIDES[op.operationId] || snake(op.operationId),
+    name,
     operationId: op.operationId,
     description,
-    annotations: annotationsFor(method, op.summary),
+    annotations,
     method: method.toUpperCase(),
     path,
     pathParams,
