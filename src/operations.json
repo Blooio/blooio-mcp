@@ -191,7 +191,7 @@
       "annotations": {
         "title": "Upload a contact card avatar",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -2463,7 +2463,7 @@
       "annotations": {
         "title": "Update an identity",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "PATCH",
@@ -3040,7 +3040,7 @@
       "annotations": {
         "title": "Set group icon",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -3700,7 +3700,7 @@
       "annotations": {
         "title": "Set chat background",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "PUT",
@@ -5420,7 +5420,7 @@
       "annotations": {
         "title": "Update a webhook",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "PATCH",

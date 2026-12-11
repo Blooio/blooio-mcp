@@ -163,6 +163,11 @@ const DESTRUCTIVE_TOOLS = new Set([
   "update_rcs_sender",
   "cancel_rcs_change",
   "hangup_call",
+  "upload_contact_card_avatar",
+  "update_contact_identity",
+  "set_group_icon",
+  "set_chat_background",
+  "update_webhook",
 ]);
 
 function annotationsFor(method, summary) {

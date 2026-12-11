@@ -61,6 +61,11 @@ test("flagged tools advertise their real side effects", { skip: !existsSync(MONO
     "update_rcs_sender",
     "cancel_rcs_change",
     "hangup_call",
+    "upload_contact_card_avatar",
+    "update_contact_identity",
+    "set_group_icon",
+    "set_chat_background",
+    "update_webhook",
   ];
   for (const name of destructive) {
     assert.equal(byName.get(name).annotations.readOnlyHint, false, name);
