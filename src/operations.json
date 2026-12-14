@@ -2886,7 +2886,7 @@
     {
       "name": "get_group",
       "operationId": "getGroup",
-      "description": "Get a group\n\nA group id that was merged into another group on its first send (see Create a group) returns the surviving group. Compare the returned `id` with the one you asked for to pick up the canonical id.",
+      "description": "Get a group\n\nA group id that was merged into another group on its first send (see [Create a group](https://docs.blooio.com/reference/v4/groups/createGroup)) returns the surviving group. Compare the returned `id` with the one you asked for to pick up the canonical id.",
       "annotations": {
         "title": "Get a group",
         "readOnlyHint": true,
@@ -7676,7 +7676,7 @@
               },
               "brand_color": {
                 "type": "string",
-                "description": "Hex color for the sender's buttons and accents."
+                "description": "Hex color for the sender's buttons and accents. Must have at least a 4.5:1 contrast ratio against white."
               },
               "privacy_policy_url": {
                 "type": "string",
@@ -7824,7 +7824,7 @@
               },
               "brand_color": {
                 "type": "string",
-                "description": "Hex color for the sender's buttons and accents."
+                "description": "Hex color for the sender's buttons and accents. Must have at least a 4.5:1 contrast ratio against white."
               },
               "privacy_policy_url": {
                 "type": "string",
@@ -8459,11 +8459,11 @@
               "string",
               "null"
             ],
-            "description": "The number the callee sees, in E.164 format: another of the organization's Blooio Voice numbers (A attestation) or one of its verified caller IDs (B attestation; see Caller IDs). Optional; when omitted or `null`, the call shows `from`."
+            "description": "The number the callee sees, in E.164 format: another of the organization's Blooio Voice numbers (A attestation) or one of its verified caller IDs (B attestation; see [Caller IDs](https://docs.blooio.com/reference/v4/caller-ids)). Optional; when omitted or `null`, the call shows `from`."
           },
           "handler": {
             "type": "object",
-            "description": "Who takes the call's audio once it's answered. `stream`: Blooio opens a WebSocket to `url` and speaks the Blooio media stream protocol (base64 PCMU at 8 kHz both ways; see the Blooio Voice guide); a socket that closes or sends a frame the protocol doesn't define ends the call with `handler_disconnected`. `agent`: the Blooio agent that owns the call's number talks to the caller. `softphone`: the d…",
+            "description": "Who takes the call's audio once it's answered. `stream`: Blooio opens a WebSocket to `url` and speaks the Blooio media stream protocol (base64 PCMU at 8 kHz both ways; see the [Blooio Voice guide](https://docs.blooio.com/blooio-voice#media-stream-protocol)); a socket that closes or sends a frame the protocol doesn't define ends the call with `handler_disconnected`. `agent`: the Blooio agent that…",
             "properties": {
               "type": {
                 "type": "string",
@@ -8834,7 +8834,7 @@
           },
           "handler": {
             "type": "object",
-            "description": "Who takes the call's audio once it's answered. `stream`: Blooio opens a WebSocket to `url` and speaks the Blooio media stream protocol (base64 PCMU at 8 kHz both ways; see the Blooio Voice guide); a socket that closes or sends a frame the protocol doesn't define ends the call with `handler_disconnected`. `agent`: the Blooio agent that owns the call's number talks to the caller. `softphone`: the d…",
+            "description": "Who takes the call's audio once it's answered. `stream`: Blooio opens a WebSocket to `url` and speaks the Blooio media stream protocol (base64 PCMU at 8 kHz both ways; see the [Blooio Voice guide](https://docs.blooio.com/blooio-voice#media-stream-protocol)); a socket that closes or sends a frame the protocol doesn't define ends the call with `handler_disconnected`. `agent`: the Blooio agent that…",
             "properties": {
               "type": {
                 "type": "string",
@@ -8945,7 +8945,7 @@
           },
           "handler": {
             "type": "object",
-            "description": "Who takes the call's audio once it's answered. `stream`: Blooio opens a WebSocket to `url` and speaks the Blooio media stream protocol (base64 PCMU at 8 kHz both ways; see the Blooio Voice guide); a socket that closes or sends a frame the protocol doesn't define ends the call with `handler_disconnected`. `agent`: the Blooio agent that owns the call's number talks to the caller. `softphone`: the d…",
+            "description": "Who takes the call's audio once it's answered. `stream`: Blooio opens a WebSocket to `url` and speaks the Blooio media stream protocol (base64 PCMU at 8 kHz both ways; see the [Blooio Voice guide](https://docs.blooio.com/blooio-voice#media-stream-protocol)); a socket that closes or sends a frame the protocol doesn't define ends the call with `handler_disconnected`. `agent`: the Blooio agent that…",
             "properties": {
               "type": {
                 "type": "string",
