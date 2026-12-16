@@ -7338,7 +7338,7 @@
     {
       "name": "appeal_ten_dlc_campaign",
       "operationId": "appealTenDlcCampaign",
-      "description": "Appeal a campaign\n\nAsk for a rejected campaign (`review_failed` or `mno_rejected`) to be reviewed again, saying what you fixed. An appeal charges a review fee, refunded if the registry rejects the request. OAuth apps need `numbers:manage`.",
+      "description": "Appeal a campaign\n\nAsk for a rejected campaign (`review_failed` or `mno_rejected`) to be reviewed again, saying what you fixed. An appeal charges a review fee, refunded if the appeal isn't submitted. OAuth apps need `numbers:manage`.",
       "annotations": {
         "title": "Appeal a campaign",
         "readOnlyHint": false,
