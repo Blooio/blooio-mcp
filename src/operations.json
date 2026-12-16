@@ -7550,7 +7550,7 @@
       "annotations": {
         "title": "Request a change to the RCS brand's contact",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -8095,7 +8095,7 @@
       "annotations": {
         "title": "Request a change to an RCS sender",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -8910,7 +8910,7 @@
       "annotations": {
         "title": "Transfer a call",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",

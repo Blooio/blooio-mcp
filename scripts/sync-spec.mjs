@@ -168,6 +168,9 @@ const DESTRUCTIVE_TOOLS = new Set([
   "set_group_icon",
   "set_chat_background",
   "update_webhook",
+  "request_rcs_brand_change",
+  "request_rcs_sender_change",
+  "transfer_call",
 ]);
 
 function annotationsFor(method, summary) {
