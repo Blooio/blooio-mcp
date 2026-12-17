@@ -10,7 +10,7 @@
         "title": "Get the authenticated account",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/me",
@@ -32,7 +32,7 @@
         "title": "Get the key's default priority",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/me/priority",
@@ -54,7 +54,7 @@
         "title": "List sender numbers",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/me/numbers",
@@ -76,7 +76,7 @@
         "title": "Get a number's contact card",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/me/numbers/{number}/contact-card",
@@ -376,7 +376,7 @@
         "title": "List channels",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/channels",
@@ -440,7 +440,7 @@
         "title": "List available Blooio numbers",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/channels/blooio/available",
@@ -492,8 +492,8 @@
       "annotations": {
         "title": "Purchase Blooio numbers",
         "readOnlyHint": false,
-        "destructiveHint": false,
-        "openWorldHint": true
+        "destructiveHint": true,
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/channels/blooio/purchases",
@@ -598,7 +598,7 @@
         "title": "Get purchase status",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/channels/blooio/purchases/{purchaseId}",
@@ -632,7 +632,7 @@
         "title": "Get a channel",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/channels/{channel}",
@@ -667,7 +667,7 @@
         "title": "Remove (unsubscribe) a Blooio number",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "DELETE",
       "path": "/channels/{channel}",
@@ -716,7 +716,7 @@
         "title": "Get channel capabilities",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/channels/{channel}/capabilities",
@@ -751,7 +751,7 @@
         "title": "Get line health",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/channels/{channel}/health",
@@ -795,7 +795,7 @@
         "title": "Get channel settings",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/channels/{channel}/settings",
@@ -829,8 +829,8 @@
       "annotations": {
         "title": "Update channel settings",
         "readOnlyHint": false,
-        "destructiveHint": false,
-        "openWorldHint": true
+        "destructiveHint": true,
+        "openWorldHint": false
       },
       "method": "PATCH",
       "path": "/channels/{channel}/settings",
@@ -985,7 +985,7 @@
         "title": "Update channel profile",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "PUT",
       "path": "/channels/{channel}/profile",
@@ -1052,7 +1052,7 @@
       "annotations": {
         "title": "Send a message on a specific channel",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -1751,7 +1751,7 @@
         "title": "List priorities",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/priorities",
@@ -1788,7 +1788,7 @@
         "title": "Create a priority",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/priorities",
@@ -1886,7 +1886,7 @@
         "title": "Get a priority",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/priorities/{priorityId}",
@@ -1921,7 +1921,7 @@
         "title": "Update a priority",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "PATCH",
       "path": "/priorities/{priorityId}",
@@ -2026,7 +2026,7 @@
         "title": "Delete a priority",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "DELETE",
       "path": "/priorities/{priorityId}",
@@ -2061,7 +2061,7 @@
         "title": "List contacts",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/contacts",
@@ -2145,7 +2145,7 @@
         "title": "Create a contact",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/contacts",
@@ -2204,7 +2204,7 @@
         "title": "Get a contact",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/contacts/{contactId}",
@@ -2238,8 +2238,8 @@
       "annotations": {
         "title": "Update a contact",
         "readOnlyHint": false,
-        "destructiveHint": false,
-        "openWorldHint": true
+        "destructiveHint": true,
+        "openWorldHint": false
       },
       "method": "PATCH",
       "path": "/contacts/{contactId}",
@@ -2284,7 +2284,7 @@
         "title": "Delete a contact",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "DELETE",
       "path": "/contacts/{contactId}",
@@ -2319,7 +2319,7 @@
         "title": "Merge a contact",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/contacts/{contactId}/merge",
@@ -2365,7 +2365,7 @@
         "title": "List contact identities",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/contacts/{contactId}/identities",
@@ -2400,7 +2400,7 @@
         "title": "Attach an identity",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/contacts/{contactId}/identities",
@@ -2464,7 +2464,7 @@
         "title": "Update an identity",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "PATCH",
       "path": "/contacts/{contactId}/identities/{identityId}",
@@ -2525,7 +2525,7 @@
         "title": "Detach an identity",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "DELETE",
       "path": "/contacts/{contactId}/identities/{identityId}",
@@ -2604,7 +2604,7 @@
         "title": "Get contact timeline",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/contacts/{contactId}/timeline",
@@ -2659,7 +2659,7 @@
         "title": "List contact tags",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/contacts/{contactId}/tags",
@@ -2694,7 +2694,7 @@
         "title": "Add contact tags",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/contacts/{contactId}/tags",
@@ -2745,7 +2745,7 @@
         "title": "Remove a contact tag",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "DELETE",
       "path": "/contacts/{contactId}/tags/{tag}",
@@ -2789,7 +2789,7 @@
         "title": "List groups",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/groups",
@@ -2826,7 +2826,7 @@
         "title": "Create a group",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/groups",
@@ -2891,7 +2891,7 @@
         "title": "Get a group",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/groups/{groupId}",
@@ -2925,7 +2925,7 @@
       "annotations": {
         "title": "Update a group",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "PATCH",
@@ -2971,7 +2971,7 @@
         "title": "Delete a group",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "DELETE",
       "path": "/groups/{groupId}",
@@ -3006,7 +3006,7 @@
         "title": "List group members",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/groups/{groupId}/members",
@@ -3124,7 +3124,7 @@
         "title": "List chats",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/chats",
@@ -3195,7 +3195,7 @@
         "title": "Find or create a chat",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/chats",
@@ -3236,7 +3236,7 @@
         "title": "Get a chat",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/chats/{chatId}",
@@ -3270,8 +3270,8 @@
       "annotations": {
         "title": "Update a chat",
         "readOnlyHint": false,
-        "destructiveHint": false,
-        "openWorldHint": true
+        "destructiveHint": true,
+        "openWorldHint": false
       },
       "method": "PATCH",
       "path": "/chats/{chatId}",
@@ -3368,7 +3368,7 @@
       "annotations": {
         "title": "Stop typing indicator",
         "readOnlyHint": false,
-        "destructiveHint": true,
+        "destructiveHint": false,
         "openWorldHint": true
       },
       "method": "DELETE",
@@ -3403,7 +3403,7 @@
       "annotations": {
         "title": "Mark chat as read",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -3438,7 +3438,7 @@
       "annotations": {
         "title": "Share contact card",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -3508,7 +3508,7 @@
       "annotations": {
         "title": "Send a poll",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -3562,7 +3562,7 @@
       "annotations": {
         "title": "Vote on a poll",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -3622,7 +3622,7 @@
         "title": "Get poll results",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/chats/{chatId}/polls/{pollId}",
@@ -3666,7 +3666,7 @@
         "title": "Get chat background",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/chats/{chatId}/background",
@@ -3784,7 +3784,7 @@
         "title": "List chat messages",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/chats/{chatId}/messages",
@@ -3841,7 +3841,7 @@
       "annotations": {
         "title": "Send a message to a chat",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -4382,7 +4382,7 @@
       "annotations": {
         "title": "Send a message",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -4994,7 +4994,7 @@
         "title": "Get a message",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/chats/{chatId}/messages/{messageId}",
@@ -5038,7 +5038,7 @@
         "title": "Get message status",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/chats/{chatId}/messages/{messageId}/status",
@@ -5082,7 +5082,7 @@
         "title": "List message events",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/chats/{chatId}/messages/{messageId}/events",
@@ -5139,7 +5139,7 @@
       "annotations": {
         "title": "React to a message",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -5194,7 +5194,7 @@
       "annotations": {
         "title": "Notify Anyway",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -5239,7 +5239,7 @@
         "title": "List webhooks",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/webhooks",
@@ -5364,7 +5364,7 @@
         "title": "List webhook payload versions",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/webhooks/versions",
@@ -5386,7 +5386,7 @@
         "title": "Get a webhook",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/webhooks/{webhookId}",
@@ -5497,7 +5497,7 @@
         "title": "Delete a webhook",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "DELETE",
       "path": "/webhooks/{webhookId}",
@@ -5532,7 +5532,7 @@
         "title": "Rotate webhook signing secret",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/webhooks/{webhookId}/secret/rotate",
@@ -5567,7 +5567,7 @@
         "title": "List webhook deliveries",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/webhooks/{webhookId}/deliveries",
@@ -5615,7 +5615,7 @@
       "annotations": {
         "title": "Replay a webhook delivery",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -5660,7 +5660,7 @@
         "title": "List events",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/events",
@@ -5710,7 +5710,7 @@
         "title": "Get an event",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/events/{eventId}",
@@ -5745,7 +5745,7 @@
         "title": "List tickets",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/tickets",
@@ -5808,7 +5808,7 @@
         "title": "Open a ticket",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/tickets",
@@ -5858,7 +5858,7 @@
         "title": "Get a ticket",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/tickets/{ticketId}",
@@ -5893,8 +5893,8 @@
       "annotations": {
         "title": "Update a ticket's status",
         "readOnlyHint": false,
-        "destructiveHint": false,
-        "openWorldHint": true
+        "destructiveHint": true,
+        "openWorldHint": false
       },
       "method": "PATCH",
       "path": "/tickets/{ticketId}",
@@ -5947,7 +5947,7 @@
         "title": "List ticket comments",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/tickets/{ticketId}/comments",
@@ -5983,7 +5983,7 @@
         "title": "Reply to a ticket",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/tickets/{ticketId}/comments",
@@ -6031,8 +6031,8 @@
       "annotations": {
         "title": "Answer the assistant",
         "readOnlyHint": false,
-        "destructiveHint": false,
-        "openWorldHint": true
+        "destructiveHint": true,
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/tickets/{ticketId}/resolution",
@@ -6087,7 +6087,7 @@
         "title": "Retry a stalled assistant reply",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/tickets/{ticketId}/reply-retry",
@@ -6122,7 +6122,7 @@
       "annotations": {
         "title": "Look up a phone number",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "GET",
@@ -6171,7 +6171,7 @@
       "annotations": {
         "title": "Batch phone number lookup",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -6227,9 +6227,9 @@
       "description": "Decide policies against a conversation\n\nDecides every policy you send against one conversation with Bloobability v2. Each result carries two calibrated numbers in [0, 1]: `probability` (the policy holds) and `answerable` (the conversation contains enough to judge it). There is no verdict and no threshold: choose your own. A low `answerable` never changes `probability`.",
       "annotations": {
         "title": "Decide policies against a conversation",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/ai/bloobability/v2/decide",
@@ -6354,7 +6354,7 @@
         "title": "List numbers",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/numbers",
@@ -6395,8 +6395,8 @@
       "annotations": {
         "title": "Buy numbers",
         "readOnlyHint": false,
-        "destructiveHint": false,
-        "openWorldHint": true
+        "destructiveHint": true,
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/numbers",
@@ -6468,7 +6468,7 @@
         "title": "Search available numbers",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/numbers/available",
@@ -6531,7 +6531,7 @@
         "title": "List number purchases",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/numbers/purchases",
@@ -6573,7 +6573,7 @@
         "title": "Get a number purchase",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/numbers/purchases/{purchaseId}",
@@ -6609,7 +6609,7 @@
         "title": "Get a number",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/numbers/{number}",
@@ -6644,7 +6644,7 @@
         "title": "Update a number",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "PATCH",
       "path": "/numbers/{number}",
@@ -6703,7 +6703,7 @@
         "title": "Release a number",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "DELETE",
       "path": "/numbers/{number}",
@@ -6738,7 +6738,7 @@
         "title": "List registration options",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/10dlc/options",
@@ -6760,7 +6760,7 @@
         "title": "Get the brand",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/10dlc/brand",
@@ -6781,8 +6781,8 @@
       "annotations": {
         "title": "Register the brand",
         "readOnlyHint": false,
-        "destructiveHint": false,
-        "openWorldHint": true
+        "destructiveHint": true,
+        "openWorldHint": false
       },
       "method": "PUT",
       "path": "/10dlc/brand",
@@ -6917,7 +6917,7 @@
       "annotations": {
         "title": "Send the brand verification PIN",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -6940,7 +6940,7 @@
         "title": "Verify the brand PIN",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "PUT",
       "path": "/10dlc/brand/otp",
@@ -6976,7 +6976,7 @@
         "title": "Check a use case",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/10dlc/usecases/{usecase}/qualification",
@@ -7010,7 +7010,7 @@
         "title": "List campaigns",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/10dlc/campaigns",
@@ -7031,8 +7031,8 @@
       "annotations": {
         "title": "Create a campaign",
         "readOnlyHint": false,
-        "destructiveHint": false,
-        "openWorldHint": true
+        "destructiveHint": true,
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/10dlc/campaigns",
@@ -7219,7 +7219,7 @@
         "title": "Get a campaign",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/10dlc/campaigns/{campaignId}",
@@ -7255,7 +7255,7 @@
         "title": "Update campaign samples",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "PATCH",
       "path": "/10dlc/campaigns/{campaignId}",
@@ -7307,7 +7307,7 @@
         "title": "Cancel a campaign",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "DELETE",
       "path": "/10dlc/campaigns/{campaignId}",
@@ -7342,8 +7342,8 @@
       "annotations": {
         "title": "Appeal a campaign",
         "readOnlyHint": false,
-        "destructiveHint": false,
-        "openWorldHint": true
+        "destructiveHint": true,
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/10dlc/campaigns/{campaignId}/appeal",
@@ -7390,7 +7390,7 @@
         "title": "Get the RCS brand",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/rcs/brand",
@@ -7411,8 +7411,8 @@
       "annotations": {
         "title": "Register the RCS brand",
         "readOnlyHint": false,
-        "destructiveHint": false,
-        "openWorldHint": true
+        "destructiveHint": true,
+        "openWorldHint": false
       },
       "method": "PUT",
       "path": "/rcs/brand",
@@ -7551,7 +7551,7 @@
         "title": "Request a change to the RCS brand's contact",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/rcs/brand/changes",
@@ -7601,7 +7601,7 @@
         "title": "List RCS senders",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/rcs/senders",
@@ -7623,7 +7623,7 @@
         "title": "Create an RCS sender",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/rcs/senders",
@@ -7726,7 +7726,7 @@
         "title": "Get an RCS sender",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/rcs/senders/{channelId}",
@@ -7762,7 +7762,7 @@
         "title": "Update a draft RCS sender",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "PATCH",
       "path": "/rcs/senders/{channelId}",
@@ -7869,7 +7869,7 @@
         "title": "Remove an RCS sender",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "DELETE",
       "path": "/rcs/senders/{channelId}",
@@ -7904,8 +7904,8 @@
       "annotations": {
         "title": "Submit an RCS sender",
         "readOnlyHint": false,
-        "destructiveHint": false,
-        "openWorldHint": true
+        "destructiveHint": true,
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/rcs/senders/{channelId}/submit",
@@ -7940,8 +7940,8 @@
       "annotations": {
         "title": "Request an RCS sender's launch",
         "readOnlyHint": false,
-        "destructiveHint": false,
-        "openWorldHint": true
+        "destructiveHint": true,
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/rcs/senders/{channelId}/launch",
@@ -8096,7 +8096,7 @@
         "title": "Request a change to an RCS sender",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/rcs/senders/{channelId}/changes",
@@ -8154,7 +8154,7 @@
         "title": "List an RCS sender's test devices",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/rcs/senders/{channelId}/test_devices",
@@ -8189,7 +8189,7 @@
       "annotations": {
         "title": "Invite an RCS test device",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -8237,7 +8237,7 @@
         "title": "Remove an RCS test device",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "DELETE",
       "path": "/rcs/senders/{channelId}/test_devices/{testDeviceId}",
@@ -8282,7 +8282,7 @@
         "title": "Upload an RCS asset",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/rcs/assets",
@@ -8331,7 +8331,7 @@
         "title": "List RCS change requests",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/rcs/changes",
@@ -8353,7 +8353,7 @@
         "title": "Cancel an RCS change request",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/rcs/changes/{changeId}/cancel",
@@ -8389,7 +8389,7 @@
         "title": "List calls",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/calls",
@@ -8425,7 +8425,7 @@
       "annotations": {
         "title": "Place a call",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -8505,7 +8505,7 @@
         "title": "List caller IDs",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/caller-ids",
@@ -8526,7 +8526,7 @@
       "annotations": {
         "title": "Verify a caller ID",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -8579,7 +8579,7 @@
         "title": "Confirm a caller ID",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "POST",
       "path": "/caller-ids/{phone}/verify",
@@ -8626,7 +8626,7 @@
         "title": "Remove a caller ID",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "DELETE",
       "path": "/caller-ids/{phone}",
@@ -8661,7 +8661,7 @@
         "title": "Get a call",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/calls/{callId}",
@@ -8697,7 +8697,7 @@
         "title": "Get a call transcript",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/calls/{callId}/transcript",
@@ -8733,7 +8733,7 @@
         "title": "Get a call recording",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "GET",
       "path": "/calls/{callId}/recording",
@@ -8769,7 +8769,7 @@
         "title": "Delete a call recording",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       },
       "method": "DELETE",
       "path": "/calls/{callId}/recording",
@@ -8804,7 +8804,7 @@
       "annotations": {
         "title": "Answer a call",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",
@@ -8984,7 +8984,7 @@
       "annotations": {
         "title": "Send DTMF",
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true
       },
       "method": "POST",

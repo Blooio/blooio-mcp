@@ -8,6 +8,7 @@ import {
   serialize,
   MONOREPO_SPEC,
   OUTPUT,
+  TOOL_ANNOTATIONS,
 } from "../scripts/sync-spec.mjs";
 
 const op = (name) => compiled.operations.find((o) => o.name === name);
@@ -47,42 +48,59 @@ test("operations.json matches the backend OpenAPI spec", { skip: !existsSync(MON
 
 test("flagged tools advertise their real side effects", { skip: !existsSync(MONOREPO_SPEC) }, () => {
   const spec = JSON.parse(readFileSync(MONOREPO_SPEC, "utf8"));
-  const byName = new Map(
-    compileOperations(spec).operations.map((operation) => [operation.name, operation]),
-  );
-  const destructive = [
-    "update_contact_card",
-    "update_channel_profile",
-    "update_priority",
-    "merge_contact",
-    "rotate_webhook_secret",
-    "update_number",
-    "update_ten_dlc_campaign",
-    "update_rcs_sender",
-    "cancel_rcs_change",
-    "hangup_call",
-    "upload_contact_card_avatar",
-    "update_contact_identity",
-    "set_group_icon",
-    "set_chat_background",
-    "update_webhook",
-    "request_rcs_brand_change",
-    "request_rcs_sender_change",
-    "transfer_call",
-  ];
-  for (const name of destructive) {
-    assert.equal(byName.get(name).annotations.readOnlyHint, false, name);
-    assert.equal(byName.get(name).annotations.destructiveHint, true, name);
+  const operations = compileOperations(spec).operations;
+  const byName = new Map(operations.map((operation) => [operation.name, operation]));
+  const compiledNames = new Set(operations.map((operation) => operation.name));
+
+  const unknown = Object.keys(TOOL_ANNOTATIONS).filter((name) => !compiledNames.has(name));
+  assert.deepEqual(unknown, []);
+  for (const operation of operations) {
+    const decision = TOOL_ANNOTATIONS[operation.name];
+    assert.ok(decision, operation.name);
+    assert.equal(operation.annotations.readOnlyHint, decision.readOnlyHint, operation.name);
+    assert.equal(operation.annotations.destructiveHint, decision.destructiveHint, operation.name);
+    assert.equal(operation.annotations.openWorldHint, decision.openWorldHint, operation.name);
   }
 
   const lookup = byName.get("lookup_phone_number").annotations;
   assert.equal(lookup.readOnlyHint, false);
-  assert.equal(lookup.destructiveHint, false);
+  assert.equal(lookup.destructiveHint, true);
+  assert.equal(lookup.openWorldHint, true);
 
-  assert.equal(byName.get("list_chats").annotations.readOnlyHint, true);
-  assert.equal(byName.get("list_chats").annotations.destructiveHint, false);
-  assert.equal(byName.get("send_message").annotations.readOnlyHint, false);
-  assert.equal(byName.get("send_message").annotations.destructiveHint, false);
+  const chats = byName.get("list_chats").annotations;
+  assert.equal(chats.readOnlyHint, true);
+  assert.equal(chats.destructiveHint, false);
+  assert.equal(chats.openWorldHint, false);
+
+  const send = byName.get("send_message").annotations;
+  assert.equal(send.readOnlyHint, false);
+  assert.equal(send.destructiveHint, true);
+  assert.equal(send.openWorldHint, true);
+
+  const capabilities = TOOLS_BY_NAME.get("contact_capabilities").annotations;
+  assert.equal(capabilities.readOnlyHint, false);
+  assert.equal(capabilities.destructiveHint, false);
+  assert.equal(capabilities.openWorldHint, true);
+
+  const placeCall = byName.get("place_call").annotations;
+  assert.equal(placeCall.readOnlyHint, false);
+  assert.equal(placeCall.destructiveHint, true);
+  assert.equal(placeCall.openWorldHint, true);
+
+  const buyNumbers = byName.get("buy_numbers").annotations;
+  assert.equal(buyNumbers.readOnlyHint, false);
+  assert.equal(buyNumbers.destructiveHint, true);
+  assert.equal(buyNumbers.openWorldHint, false);
+
+  const sendChat = byName.get("send_chat_message").annotations;
+  assert.equal(sendChat.readOnlyHint, false);
+  assert.equal(sendChat.destructiveHint, true);
+  assert.equal(sendChat.openWorldHint, true);
+
+  const decide = byName.get("decide_bloobability_v2").annotations;
+  assert.equal(decide.readOnlyHint, true);
+  assert.equal(decide.destructiveHint, false);
+  assert.equal(decide.openWorldHint, false);
 });
 
 test("send_message keeps its 4.0 arguments, including idempotencyKey", () => {

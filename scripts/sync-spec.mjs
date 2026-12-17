@@ -150,36 +150,177 @@ function compileBody(op, resolveSchema) {
   );
 }
 
-// Overwrite, cancellation, secret invalidation, and ending a call are destructive
-// even though none of these operations is a DELETE.
-const DESTRUCTIVE_TOOLS = new Set([
-  "update_contact_card",
-  "update_channel_profile",
-  "update_priority",
-  "merge_contact",
-  "rotate_webhook_secret",
-  "update_number",
-  "update_ten_dlc_campaign",
-  "update_rcs_sender",
-  "cancel_rcs_change",
-  "hangup_call",
-  "upload_contact_card_avatar",
-  "update_contact_identity",
-  "set_group_icon",
-  "set_chat_background",
-  "update_webhook",
-  "request_rcs_brand_change",
-  "request_rcs_sender_change",
-  "transfer_call",
-]);
+// OpenAI plugin guideline 6.3: destructiveHint is true for deletion, overwriting,
+// cancellation, access revocation, or an irreversible send or charge, and false
+// only for an additive write. Being able to undo an action does not make it
+// non-destructive. openWorldHint is true when the tool reaches an outside person,
+// a device, an arbitrary URL, or the phone network. A tool confined to the org's
+// account is false. readOnlyHint is true only when the tool cannot change
+// state, including a computation that does not store or charge.
+export const TOOL_ANNOTATIONS = {
+  me: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  get_my_default_priority: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  list_numbers: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  get_contact_card: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  update_contact_card: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  upload_contact_card_avatar: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  request_call_forwarding: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+  list_location_contacts: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+  refresh_location_contacts: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+  get_location_contact: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+  list_channels: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  list_available_blooio_numbers: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  purchase_blooio_numbers: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  get_blooio_purchase: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  get_channel: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  remove_blooio_number: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  get_channel_capabilities: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  get_channel_health: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  get_channel_settings: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  update_channel_settings: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  update_channel_profile: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  send_message_to_channel: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  list_channel_location_contacts: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+  refresh_channel_location_contacts: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+  get_channel_location_contact: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+  list_priorities: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  create_priority: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+  get_priority: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  update_priority: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  delete_priority: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  list_contacts: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  create_contact: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+  get_contact: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  update_contact: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  delete_contact: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  merge_contact: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  list_contact_identities: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  add_contact_identity: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+  update_contact_identity: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  remove_contact_identity: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  get_contact_capabilities: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+  get_contact_timeline: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  list_contact_tags: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  add_contact_tags: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+  remove_contact_tag: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  list_groups: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  create_group: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+  get_group: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  update_group: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  delete_group: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  list_group_members: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  set_group_icon: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  remove_group_icon: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  list_chats: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  create_chat: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+  get_chat: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  update_chat: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  set_typing: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+  stop_typing: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+  mark_chat_read: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  share_contact_card: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  get_chat_focus: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+  send_poll: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  vote_poll: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  get_poll_results: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  get_chat_background: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  set_chat_background: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  remove_chat_background: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  list_chat_messages: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  send_chat_message: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  send_message: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  get_message: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  get_message_status: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  list_message_events: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  add_reaction: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  notify_message: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  list_webhooks: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  create_webhook: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+  list_webhook_versions: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  get_webhook: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  update_webhook: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  delete_webhook: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  rotate_webhook_secret: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  list_webhook_deliveries: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  replay_webhook_delivery: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  list_events: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  get_event: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  list_tickets: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  create_ticket: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+  get_ticket: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  update_ticket: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  list_ticket_comments: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  add_ticket_comment: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+  submit_ticket_resolution: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  retry_ticket_reply: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+  lookup_phone_number: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  batch_lookup_phone_numbers: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  decide_bloobability_v2: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  list_org_numbers: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  buy_numbers: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  search_available_numbers: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  list_number_purchases: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  get_number_purchase: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  get_number: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  update_number: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  release_number: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  get_ten_dlc_options: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  get_ten_dlc_brand: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  put_ten_dlc_brand: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  send_ten_dlc_brand_otp: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  verify_ten_dlc_brand_otp: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+  get_ten_dlc_usecase_qualification: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  list_ten_dlc_campaigns: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  create_ten_dlc_campaign: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  get_ten_dlc_campaign: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  update_ten_dlc_campaign: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  cancel_ten_dlc_campaign: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  appeal_ten_dlc_campaign: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  get_rcs_brand: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  put_rcs_brand: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  request_rcs_brand_change: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  list_rcs_senders: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  create_rcs_sender: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+  get_rcs_sender: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  update_rcs_sender: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  remove_rcs_sender: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  submit_rcs_sender: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  launch_rcs_sender: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  request_rcs_sender_change: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  list_rcs_test_devices: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  add_rcs_test_device: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  remove_rcs_test_device: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  upload_rcs_asset: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+  list_rcs_changes: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  cancel_rcs_change: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  list_calls: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  place_call: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  list_caller_ids: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  create_caller_id: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  confirm_caller_id: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+  delete_caller_id: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  get_call: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  get_call_transcript: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  get_call_recording: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  delete_call_recording: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  answer_call: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  hangup_call: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  transfer_call: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+  send_call_dtmf: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+};
 
-function annotationsFor(method, summary) {
-  const readOnly = method === "get";
+function annotationsFor(summary, name) {
+  const decision = TOOL_ANNOTATIONS[name];
+  if (!decision) {
+    throw new Error(
+      `TOOL_ANNOTATIONS is missing ${name}. Add it to TOOL_ANNOTATIONS in apps/mcp/scripts/sync-spec.mjs.`,
+    );
+  }
   return {
     title: summary,
-    readOnlyHint: readOnly,
-    destructiveHint: method === "delete",
-    openWorldHint: true,
+    readOnlyHint: decision.readOnlyHint,
+    destructiveHint: decision.destructiveHint,
+    openWorldHint: decision.openWorldHint,
   };
 }
 
@@ -234,10 +375,7 @@ function compileOperation(path, method, op, pathItem, resolver) {
     .join("\n\n");
 
   const name = TOOL_NAME_OVERRIDES[op.operationId] || snake(op.operationId);
-  const annotations = annotationsFor(method, op.summary);
-  if (DESTRUCTIVE_TOOLS.has(name)) annotations.destructiveHint = true;
-  // enrich bills prepaid credit, so this GET is not read-only.
-  if (name === "lookup_phone_number") annotations.readOnlyHint = false;
+  const annotations = annotationsFor(op.summary, name);
 
   return {
     name,
@@ -279,6 +417,11 @@ export function compileOperations(spec) {
   const names = operations.map((o) => o.name);
   const duplicate = names.find((n, i) => names.indexOf(n) !== i);
   if (duplicate) throw new Error(`Duplicate tool name: ${duplicate}`);
+  const compiledNames = new Set(names);
+  const unknown = Object.keys(TOOL_ANNOTATIONS).filter((name) => !compiledNames.has(name));
+  if (unknown.length) {
+    throw new Error(`TOOL_ANNOTATIONS names unknown tools: ${unknown.join(", ")}`);
+  }
   return {
     api_version: spec.info.version,
     server: spec.servers[0].url,
