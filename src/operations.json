@@ -1446,7 +1446,7 @@
           },
           "reply_to": {
             "type": "string",
-            "description": "Message id to reply to. Applies to the whole outgoing message."
+            "description": "Message id to reply to. Applies to the whole outgoing message. On Apple Messages for Business (AMB), use a text or media send in a conversation that advertises `REPLY`. The target must be referenceable in the same chat. Unsupported replies return `422 reply_target_not_supported`. A reply to a reply references the thread root. The target defaults to the first part."
           },
           "effect": {
             "type": "string",
@@ -4234,7 +4234,7 @@
           },
           "reply_to": {
             "type": "string",
-            "description": "Message id to reply to. Applies to the whole outgoing message."
+            "description": "Message id to reply to. Applies to the whole outgoing message. On Apple Messages for Business (AMB), use a text or media send in a conversation that advertises `REPLY`. The target must be referenceable in the same chat. Unsupported replies return `422 reply_target_not_supported`. A reply to a reply references the thread root. The target defaults to the first part."
           },
           "effect": {
             "type": "string",
@@ -4771,7 +4771,7 @@
           },
           "reply_to": {
             "type": "string",
-            "description": "Message id to reply to. Applies to the whole outgoing message."
+            "description": "Message id to reply to. Applies to the whole outgoing message. On Apple Messages for Business (AMB), use a text or media send in a conversation that advertises `REPLY`. The target must be referenceable in the same chat. Unsupported replies return `422 reply_target_not_supported`. A reply to a reply references the thread root. The target defaults to the first part."
           },
           "effect": {
             "type": "string",
@@ -5135,7 +5135,7 @@
     {
       "name": "add_reaction",
       "operationId": "addReaction",
-      "description": "React to a message\n\nAdds or removes a tapback reaction on any message in the chat — inbound (received) or outbound — addressed by the message `id` from the List messages endpoint. Use a `+` prefix to add and `-` to remove (e.g. `+love`, `-love`). Returns 404 if the message isn't in the chat and 409 if it hasn't been dispatched to the device yet. Blooio channels only.",
+      "description": "React to a message\n\nAdd or remove a tapback on an inbound or outbound message using its `id` from List messages. Returns 404 if the message isn't in the chat. On Blooio channels, returns 409 if it hasn't been dispatched to the device yet.",
       "annotations": {
         "title": "React to a message",
         "readOnlyHint": false,
@@ -5159,7 +5159,9 @@
       "body": {
         "type": "json",
         "fields": [
-          "reaction"
+          "reaction",
+          "part_index",
+          "sticker"
         ],
         "fileFields": []
       },
@@ -5176,7 +5178,28 @@
           },
           "reaction": {
             "type": "string",
-            "description": "e.g. '+love' to add, '-love' to remove."
+            "description": "Prefix with `+` to add or `-` to remove. AMB (`TAPBACK`) accepts a classic name (`love`, `like`, `dislike`, `laugh`, `emphasize`, `question`), a single emoji, or `sticker`."
+          },
+          "part_index": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "AMB only. Zero-based part of the target message to react to. Defaults to the first part."
+          },
+          "sticker": {
+            "type": "object",
+            "description": "AMB only. Required for `+sticker`. Omit for `-sticker` and all other reactions.",
+            "additionalProperties": false,
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "URL of the sticker image."
+              }
+            },
+            "required": [
+              "url"
+            ]
           }
         },
         "required": [
