@@ -6050,7 +6050,7 @@
     {
       "name": "submit_ticket_resolution",
       "operationId": "submitTicketResolution",
-      "description": "Answer the assistant\n\nAnswers the support assistant. Send exactly one of `answered` and `choice`. `answered: true` closes the ticket. `answered: false` asks whether to escalate or keep chatting and leaves the ticket open. `choice: \"continue\"` keeps the assistant on the ticket. `choice: \"escalate\"` hands the ticket to a person. Sending both fields, neither field, or a value that is not one of those returns `422 invalid_body`. A ticket that is not waiting on that choice returns `409 assistant_choice_stale`. The response is the ticket, including `assistant`. OAuth apps need `tickets:write`.",
+      "description": "Answer the assistant\n\nAnswers the support assistant. Send exactly one of `answered` and `choice`. `answered: true` closes the ticket. `answered: false` leaves the ticket open and offers escalation or more chat when automated replies are available; otherwise it hands off to a person. `choice: \"continue\"` keeps the assistant on the ticket when `assistant.can_continue` is true. If replies have paused since the offer, it hands off instead. `choice: \"escalate\"` hands the ticket to a person. Sending both fields, neither field, or a value that is not one of those returns `422 invalid_body`. A ticket that is not waiting on that choice returns `409 assistant_choice_stale`. The response is the ticket, including `assistant`. OAuth apps need `tickets:write`.",
       "annotations": {
         "title": "Answer the assistant",
         "readOnlyHint": false,
@@ -6085,7 +6085,7 @@
           },
           "answered": {
             "type": "boolean",
-            "description": "`true` closes the ticket. `false` asks whether to escalate or keep chatting."
+            "description": "`true` closes the ticket. `false` offers escalation or more chat when automated replies are available, or hands off when paused."
           },
           "choice": {
             "type": "string",
@@ -6105,7 +6105,7 @@
     {
       "name": "retry_ticket_reply",
       "operationId": "retryTicketReply",
-      "description": "Retry a stalled assistant reply\n\nAsks the support assistant to try the latest customer comment again. Does not add a comment. The original schedule counts as the first attempt; two retries are allowed, and the next one hands the ticket to a person. A closed ticket, a ticket the assistant does not answer, a comment that is no longer the latest, a staff reply, or an existing handoff returns `409 assistant_retry_refused`. The response is the ticket, including `assistant`. Poll while `assistant.reply_pending` is true. OAuth apps need `tickets:write`.",
+      "description": "Retry a stalled assistant reply\n\nAsks the support assistant to try the latest customer comment again. Does not add a customer comment. The original schedule counts as the first attempt; two retries are allowed, and the next one hands the ticket to a person. An interrupted or paused reply hands off instead of retrying, even after automated replies resume. A closed ticket, a ticket the assistant does not answer, a comment that is no longer the latest, a staff reply, or an existing handoff returns `409 assistant_retry_refused`. The response is the ticket, including `assistant`. Poll while `assistant.reply_pending` is true. OAuth apps need `tickets:write`.",
       "annotations": {
         "title": "Retry a stalled assistant reply",
         "readOnlyHint": false,
