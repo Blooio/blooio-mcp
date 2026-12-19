@@ -90,7 +90,7 @@ test("flagged tools advertise their real side effects", { skip: !existsSync(MONO
   const buyNumbers = byName.get("buy_numbers").annotations;
   assert.equal(buyNumbers.readOnlyHint, false);
   assert.equal(buyNumbers.destructiveHint, true);
-  assert.equal(buyNumbers.openWorldHint, false);
+  assert.equal(buyNumbers.openWorldHint, true);
 
   const sendChat = byName.get("send_chat_message").annotations;
   assert.equal(sendChat.readOnlyHint, false);
@@ -101,6 +101,41 @@ test("flagged tools advertise their real side effects", { skip: !existsSync(MONO
   assert.equal(decide.readOnlyHint, true);
   assert.equal(decide.destructiveHint, false);
   assert.equal(decide.openWorldHint, false);
+
+  const purchase = byName.get("purchase_blooio_numbers").annotations;
+  assert.equal(purchase.readOnlyHint, false);
+  assert.equal(purchase.destructiveHint, true);
+  assert.equal(purchase.openWorldHint, true);
+
+  const rcsBrand = byName.get("put_rcs_brand").annotations;
+  assert.equal(rcsBrand.readOnlyHint, false);
+  assert.equal(rcsBrand.destructiveHint, true);
+  assert.equal(rcsBrand.openWorldHint, true);
+
+  const chatBackground = byName.get("get_chat_background").annotations;
+  assert.equal(chatBackground.readOnlyHint, true);
+  assert.equal(chatBackground.destructiveHint, false);
+  assert.equal(chatBackground.openWorldHint, true);
+
+  const removeTestDevice = byName.get("remove_rcs_test_device").annotations;
+  assert.equal(removeTestDevice.readOnlyHint, false);
+  assert.equal(removeTestDevice.destructiveHint, true);
+  assert.equal(removeTestDevice.openWorldHint, true);
+
+  const cancelChange = byName.get("cancel_rcs_change").annotations;
+  assert.equal(cancelChange.readOnlyHint, false);
+  assert.equal(cancelChange.destructiveHint, true);
+  assert.equal(cancelChange.openWorldHint, true);
+
+  const contactCard = byName.get("get_contact_card").annotations;
+  assert.equal(contactCard.readOnlyHint, true);
+  assert.equal(contactCard.destructiveHint, false);
+  assert.equal(contactCard.openWorldHint, true);
+
+  const blooioPurchase = byName.get("get_blooio_purchase").annotations;
+  assert.equal(blooioPurchase.readOnlyHint, true);
+  assert.equal(blooioPurchase.destructiveHint, false);
+  assert.equal(blooioPurchase.openWorldHint, true);
 });
 
 test("send_message keeps its 4.0 arguments, including idempotencyKey", () => {

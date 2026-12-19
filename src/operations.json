@@ -76,7 +76,7 @@
         "title": "Get a number's contact card",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "GET",
       "path": "/me/numbers/{number}/contact-card",
@@ -493,7 +493,7 @@
         "title": "Purchase Blooio numbers",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "POST",
       "path": "/channels/blooio/purchases",
@@ -598,7 +598,7 @@
         "title": "Get purchase status",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "GET",
       "path": "/channels/blooio/purchases/{purchaseId}",
@@ -667,7 +667,7 @@
         "title": "Remove (unsubscribe) a Blooio number",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "DELETE",
       "path": "/channels/{channel}",
@@ -2319,7 +2319,7 @@
         "title": "Merge a contact",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "POST",
       "path": "/contacts/{contactId}/merge",
@@ -3271,7 +3271,7 @@
         "title": "Update a chat",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "PATCH",
       "path": "/chats/{chatId}",
@@ -3666,7 +3666,7 @@
         "title": "Get chat background",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "GET",
       "path": "/chats/{chatId}/background",
@@ -6419,7 +6419,7 @@
         "title": "Buy numbers",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "POST",
       "path": "/numbers",
@@ -6491,7 +6491,7 @@
         "title": "Search available numbers",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "GET",
       "path": "/numbers/available",
@@ -6596,7 +6596,7 @@
         "title": "Get a number purchase",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "GET",
       "path": "/numbers/purchases/{purchaseId}",
@@ -6667,7 +6667,7 @@
         "title": "Update a number",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "PATCH",
       "path": "/numbers/{number}",
@@ -6726,7 +6726,7 @@
         "title": "Release a number",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "DELETE",
       "path": "/numbers/{number}",
@@ -6761,7 +6761,7 @@
         "title": "List registration options",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "GET",
       "path": "/10dlc/options",
@@ -6805,7 +6805,7 @@
         "title": "Register the brand",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "PUT",
       "path": "/10dlc/brand",
@@ -6963,7 +6963,7 @@
         "title": "Verify the brand PIN",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "PUT",
       "path": "/10dlc/brand/otp",
@@ -6999,7 +6999,7 @@
         "title": "Check a use case",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "GET",
       "path": "/10dlc/usecases/{usecase}/qualification",
@@ -7055,7 +7055,7 @@
         "title": "Create a campaign",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "POST",
       "path": "/10dlc/campaigns",
@@ -7278,7 +7278,7 @@
         "title": "Update campaign samples",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "PATCH",
       "path": "/10dlc/campaigns/{campaignId}",
@@ -7330,7 +7330,7 @@
         "title": "Cancel a campaign",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "DELETE",
       "path": "/10dlc/campaigns/{campaignId}",
@@ -7366,7 +7366,7 @@
         "title": "Appeal a campaign",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "POST",
       "path": "/10dlc/campaigns/{campaignId}/appeal",
@@ -7413,7 +7413,7 @@
         "title": "Get the RCS brand",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "GET",
       "path": "/rcs/brand",
@@ -7435,7 +7435,7 @@
         "title": "Register the RCS brand",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "PUT",
       "path": "/rcs/brand",
@@ -7574,7 +7574,7 @@
         "title": "Request a change to the RCS brand's contact",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "POST",
       "path": "/rcs/brand/changes",
@@ -7624,7 +7624,7 @@
         "title": "List RCS senders",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "GET",
       "path": "/rcs/senders",
@@ -7749,7 +7749,7 @@
         "title": "Get an RCS sender",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "GET",
       "path": "/rcs/senders/{channelId}",
@@ -7892,7 +7892,7 @@
         "title": "Remove an RCS sender",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "DELETE",
       "path": "/rcs/senders/{channelId}",
@@ -7928,7 +7928,7 @@
         "title": "Submit an RCS sender",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "POST",
       "path": "/rcs/senders/{channelId}/submit",
@@ -7964,7 +7964,7 @@
         "title": "Request an RCS sender's launch",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "POST",
       "path": "/rcs/senders/{channelId}/launch",
@@ -8119,7 +8119,7 @@
         "title": "Request a change to an RCS sender",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "POST",
       "path": "/rcs/senders/{channelId}/changes",
@@ -8177,7 +8177,7 @@
         "title": "List an RCS sender's test devices",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "GET",
       "path": "/rcs/senders/{channelId}/test_devices",
@@ -8260,7 +8260,7 @@
         "title": "Remove an RCS test device",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "DELETE",
       "path": "/rcs/senders/{channelId}/test_devices/{testDeviceId}",
@@ -8305,7 +8305,7 @@
         "title": "Upload an RCS asset",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "POST",
       "path": "/rcs/assets",
@@ -8376,7 +8376,7 @@
         "title": "Cancel an RCS change request",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "POST",
       "path": "/rcs/changes/{changeId}/cancel",
@@ -8602,7 +8602,7 @@
         "title": "Confirm a caller ID",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "POST",
       "path": "/caller-ids/{phone}/verify",
@@ -8756,7 +8756,7 @@
         "title": "Get a call recording",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "GET",
       "path": "/calls/{callId}/recording",
@@ -8792,7 +8792,7 @@
         "title": "Delete a call recording",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       },
       "method": "DELETE",
       "path": "/calls/{callId}/recording",
