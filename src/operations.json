@@ -3315,7 +3315,7 @@
     {
       "name": "set_typing",
       "operationId": "setTyping",
-      "description": "Start/stop typing indicator\n\nShows or clears a business-to-customer typing indicator. Supported on Blooio channels and Apple Messages for Business.",
+      "description": "Start/stop typing indicator\n\nShows or clears a business-to-customer typing indicator. Supported on Blooio, Apple Messages for Business, RCS, and WhatsApp Business. RCS and WhatsApp clear the indicator on their own, so a stop is a no-op there. Starting WhatsApp typing also marks the specified inbound message read, or the latest if omitted. Reuse the same `message_id` on refresh to leave newer messages unread.",
       "annotations": {
         "title": "Start/stop typing indicator",
         "readOnlyHint": false,
@@ -3335,7 +3335,8 @@
       "body": {
         "type": "json",
         "fields": [
-          "state"
+          "state",
+          "message_id"
         ],
         "fileFields": []
       },
@@ -3353,6 +3354,10 @@
               "stopped"
             ],
             "default": "started"
+          },
+          "message_id": {
+            "type": "string",
+            "description": "WhatsApp Business only. The Blooio `msg_` ID of an inbound message in this chat, not Meta's `wamid`. An unmatched ID returns 404 without marking a newer message read."
           }
         },
         "required": [
@@ -3364,7 +3369,7 @@
     {
       "name": "stop_typing",
       "operationId": "stopTyping",
-      "description": "Stop typing indicator\n\nClears the business-to-customer typing indicator. Supported on Blooio channels and Apple Messages for Business.",
+      "description": "Stop typing indicator\n\nClears the business-to-customer typing indicator. Supported on Blooio, Apple Messages for Business, RCS, and WhatsApp Business. RCS and WhatsApp clear the indicator on their own, so this is a no-op there.",
       "annotations": {
         "title": "Stop typing indicator",
         "readOnlyHint": false,
@@ -3399,7 +3404,7 @@
     {
       "name": "mark_chat_read",
       "operationId": "markChatRead",
-      "description": "Mark chat as read\n\nSends a read receipt. Blooio channels only.",
+      "description": "Mark chat as read\n\nSends a read receipt. Supported on Blooio, WhatsApp Business, and RCS. WhatsApp marks messages read through the specified inbound message, or through the latest inbound message if `message_id` is omitted.",
       "annotations": {
         "title": "Mark chat as read",
         "readOnlyHint": false,
@@ -3416,13 +3421,23 @@
       ],
       "queryParams": [],
       "headerParams": [],
-      "body": null,
+      "body": {
+        "type": "json",
+        "fields": [
+          "message_id"
+        ],
+        "fileFields": []
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
           "chat_id": {
             "type": "string",
             "description": "Unique identifier of the chat, prefixed with `chat_`. Returned by the List chats endpoint."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "WhatsApp Business only. The Blooio `msg_` ID of an inbound message in this chat, not Meta's `wamid`. An unmatched ID returns 404 without marking a newer message read."
           }
         },
         "required": [
