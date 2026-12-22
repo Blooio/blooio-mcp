@@ -1218,6 +1218,19 @@
                 "type": "integer",
                 "minimum": 1,
                 "description": "Optional App Store id (adam id) for your app. When the recipient doesn't have the extension installed, Messages uses it to deep-link the App Store \"get this app\" fallback to the correct listing. Omitting it leaves the send unchanged."
+              },
+              "layout": {
+                "type": "string",
+                "enum": [
+                  "live",
+                  "template"
+                ],
+                "default": "live",
+                "description": "How Messages presents the bubble when your extension is installed. `live` (default) includes live-layout metadata so extensions with a transcript view (`MSMessageLiveLayout`) render inline. `template` sends a plain `MSMessageTemplateLayout` card so tapping the bubble opens your extension expanded."
+              },
+              "updates_message_id": {
+                "type": "string",
+                "description": "Optional Blooio message id of an earlier `imessage_app` bubble in the same chat to replace in place. Messages collapses the prior card into a one-line summary and shows this new card as the active bubble in the same `MSSession` (for example changing \"Pay $20\" to \"Paid\")."
               }
             }
           },
@@ -1374,17 +1387,27 @@
               },
               "bid": {
                 "type": "string",
-                "description": "iMessage extension bundle id. Required for `kind` = imessage_app (or supply it under `app.bid`); rejected with `422 invalid_imessage_app` otherwise."
+                "description": "iMessage extension balloon plugin id (`com.apple.messages.MSMessageExtensionBalloonPlugin:<team_id>:<bundle_id>`). Required for `kind` = imessage_app unless `team_id` + `bundle_id` are supplied instead; rejected with `422 invalid_imessage_app` otherwise."
+              },
+              "team_id": {
+                "type": "string",
+                "description": "Your Apple Developer Team ID (`kind` = imessage_app). Combine with `bundle_id` as a shorthand for `bid`."
+              },
+              "bundle_id": {
+                "type": "string",
+                "description": "Your iMessage extension bundle id (`kind` = imessage_app). Combine with `team_id` as a shorthand for `bid`."
               },
               "url": {
                 "type": "string",
                 "description": "Custom app URL / query string (`kind` = imessage_app)."
               },
               "session_identifier": {
-                "type": "string"
+                "type": "string",
+                "description": "Optional `MSSession` UUID (`kind` = imessage_app). Pass the same identifier on a follow-up send to continue the session."
               },
               "use_live_layout": {
-                "type": "boolean"
+                "type": "boolean",
+                "description": "Whether Messages renders the custom app with Live Layout (`kind` = imessage_app). Set `false` for a plain `MSMessageTemplateLayout` card that opens your extension expanded on tap."
               }
             }
           },
@@ -4021,6 +4044,19 @@
                 "type": "integer",
                 "minimum": 1,
                 "description": "Optional App Store id (adam id) for your app. When the recipient doesn't have the extension installed, Messages uses it to deep-link the App Store \"get this app\" fallback to the correct listing. Omitting it leaves the send unchanged."
+              },
+              "layout": {
+                "type": "string",
+                "enum": [
+                  "live",
+                  "template"
+                ],
+                "default": "live",
+                "description": "How Messages presents the bubble when your extension is installed. `live` (default) includes live-layout metadata so extensions with a transcript view (`MSMessageLiveLayout`) render inline. `template` sends a plain `MSMessageTemplateLayout` card so tapping the bubble opens your extension expanded."
+              },
+              "updates_message_id": {
+                "type": "string",
+                "description": "Optional Blooio message id of an earlier `imessage_app` bubble in the same chat to replace in place. Messages collapses the prior card into a one-line summary and shows this new card as the active bubble in the same `MSSession` (for example changing \"Pay $20\" to \"Paid\")."
               }
             }
           },
@@ -4177,17 +4213,27 @@
               },
               "bid": {
                 "type": "string",
-                "description": "iMessage extension bundle id. Required for `kind` = imessage_app (or supply it under `app.bid`); rejected with `422 invalid_imessage_app` otherwise."
+                "description": "iMessage extension balloon plugin id (`com.apple.messages.MSMessageExtensionBalloonPlugin:<team_id>:<bundle_id>`). Required for `kind` = imessage_app unless `team_id` + `bundle_id` are supplied instead; rejected with `422 invalid_imessage_app` otherwise."
+              },
+              "team_id": {
+                "type": "string",
+                "description": "Your Apple Developer Team ID (`kind` = imessage_app). Combine with `bundle_id` as a shorthand for `bid`."
+              },
+              "bundle_id": {
+                "type": "string",
+                "description": "Your iMessage extension bundle id (`kind` = imessage_app). Combine with `team_id` as a shorthand for `bid`."
               },
               "url": {
                 "type": "string",
                 "description": "Custom app URL / query string (`kind` = imessage_app)."
               },
               "session_identifier": {
-                "type": "string"
+                "type": "string",
+                "description": "Optional `MSSession` UUID (`kind` = imessage_app). Pass the same identifier on a follow-up send to continue the session."
               },
               "use_live_layout": {
-                "type": "boolean"
+                "type": "boolean",
+                "description": "Whether Messages renders the custom app with Live Layout (`kind` = imessage_app). Set `false` for a plain `MSMessageTemplateLayout` card that opens your extension expanded on tap."
               }
             }
           },
@@ -4558,6 +4604,19 @@
                 "type": "integer",
                 "minimum": 1,
                 "description": "Optional App Store id (adam id) for your app. When the recipient doesn't have the extension installed, Messages uses it to deep-link the App Store \"get this app\" fallback to the correct listing. Omitting it leaves the send unchanged."
+              },
+              "layout": {
+                "type": "string",
+                "enum": [
+                  "live",
+                  "template"
+                ],
+                "default": "live",
+                "description": "How Messages presents the bubble when your extension is installed. `live` (default) includes live-layout metadata so extensions with a transcript view (`MSMessageLiveLayout`) render inline. `template` sends a plain `MSMessageTemplateLayout` card so tapping the bubble opens your extension expanded."
+              },
+              "updates_message_id": {
+                "type": "string",
+                "description": "Optional Blooio message id of an earlier `imessage_app` bubble in the same chat to replace in place. Messages collapses the prior card into a one-line summary and shows this new card as the active bubble in the same `MSSession` (for example changing \"Pay $20\" to \"Paid\")."
               }
             }
           },
@@ -4714,17 +4773,27 @@
               },
               "bid": {
                 "type": "string",
-                "description": "iMessage extension bundle id. Required for `kind` = imessage_app (or supply it under `app.bid`); rejected with `422 invalid_imessage_app` otherwise."
+                "description": "iMessage extension balloon plugin id (`com.apple.messages.MSMessageExtensionBalloonPlugin:<team_id>:<bundle_id>`). Required for `kind` = imessage_app unless `team_id` + `bundle_id` are supplied instead; rejected with `422 invalid_imessage_app` otherwise."
+              },
+              "team_id": {
+                "type": "string",
+                "description": "Your Apple Developer Team ID (`kind` = imessage_app). Combine with `bundle_id` as a shorthand for `bid`."
+              },
+              "bundle_id": {
+                "type": "string",
+                "description": "Your iMessage extension bundle id (`kind` = imessage_app). Combine with `team_id` as a shorthand for `bid`."
               },
               "url": {
                 "type": "string",
                 "description": "Custom app URL / query string (`kind` = imessage_app)."
               },
               "session_identifier": {
-                "type": "string"
+                "type": "string",
+                "description": "Optional `MSSession` UUID (`kind` = imessage_app). Pass the same identifier on a follow-up send to continue the session."
               },
               "use_live_layout": {
-                "type": "boolean"
+                "type": "boolean",
+                "description": "Whether Messages renders the custom app with Live Layout (`kind` = imessage_app). Set `false` for a plain `MSMessageTemplateLayout` card that opens your extension expanded on tap."
               }
             }
           },
