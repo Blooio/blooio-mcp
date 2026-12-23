@@ -790,7 +790,7 @@
     {
       "name": "get_channel_settings",
       "operationId": "getChannelSettings",
-      "description": "Get channel settings\n\nPer-channel settings for channel types that support them. `settings` and `available` are per channel type: Blooio (P2P numbers) exposes `auto_mark_read`, `auto_share_contact`, and `imessage_only`; Apple Messages for Business and WhatsApp Business expose `opener`; Blooio Voice exposes `inbound`, who answers the number's calls and how long they ring, and `outbound`, the caller ID the dashboard softphone pre-selects. `available[key]` says whether THIS channel may turn `key` on (type-gated). A channel whose type has no settings yet returns `403 settings_unsupported_for_channel_type`.",
+      "description": "Get channel settings\n\nPer-channel settings for channel types that support them. `settings` and `available` are per channel type: Blooio (P2P numbers) exposes `auto_mark_read`, `auto_share_contact`, and `imessage_only`; Apple Messages for Business and WhatsApp Business expose `opener`; Blooio Voice exposes `inbound`, who answers the number's calls and how long they ring, and `outbound`, the caller ID the dashboard softphone pre-selects. `available[key]` says whether THIS channel may turn `key` on (type-gated; an Apple Messages for Business channel's `opener` also needs Business Invitations on for its business). A channel whose type has no settings yet returns `403 settings_unsupported_for_channel_type`.",
       "annotations": {
         "title": "Get channel settings",
         "readOnlyHint": true,
@@ -916,7 +916,7 @@
               {
                 "type": "object",
                 "additionalProperties": false,
-                "description": "The business invitation a routed send uses to start a conversation with a contact who has no Apple Messages for Business identity on this channel yet. Turning it on requires `template_id` and the template's parameters (`binaryChoice.engage.withImage` needs `brandName` and `brandLogo`; `binaryChoice.engage.withoutImage` needs `brandName`).",
+                "description": "The business invitation a routed send uses to start a conversation with a contact who has no Apple Messages for Business identity on this channel yet. Turning it on requires Business Invitations on for the business, `template_id`, and the template's parameters (`binaryChoice.engage.withImage` needs `brandName` and `brandLogo`; `binaryChoice.engage.withoutImage` needs `brandName`).",
                 "properties": {
                   "enabled": {
                     "type": "boolean"
@@ -1413,7 +1413,7 @@
           },
           "invitation": {
             "type": "object",
-            "description": "Apple Messages for Business invitation. Sends an Apple-managed notification template (Live Layout) that invites the customer into a business chat. Addressed to a phone number (`tel:+E164`) rather than an opaque Apple Messages for Business id. Requires prior Invitations approval from Apple and explicit customer opt-in.",
+            "description": "Apple Messages for Business invitation. Sends an Apple-managed notification template (Live Layout) that invites the customer into a business chat. Addressed to a phone number (`tel:+E164`) rather than an opaque Apple Messages for Business id. Requires explicit customer opt-in, and Business Invitations on for the business (`409 amb_invitations_not_enabled` otherwise).",
             "additionalProperties": true,
             "required": [
               "template_id",
@@ -4239,7 +4239,7 @@
           },
           "invitation": {
             "type": "object",
-            "description": "Apple Messages for Business invitation. Sends an Apple-managed notification template (Live Layout) that invites the customer into a business chat. Addressed to a phone number (`tel:+E164`) rather than an opaque Apple Messages for Business id. Requires prior Invitations approval from Apple and explicit customer opt-in.",
+            "description": "Apple Messages for Business invitation. Sends an Apple-managed notification template (Live Layout) that invites the customer into a business chat. Addressed to a phone number (`tel:+E164`) rather than an opaque Apple Messages for Business id. Requires explicit customer opt-in, and Business Invitations on for the business (`409 amb_invitations_not_enabled` otherwise).",
             "additionalProperties": true,
             "required": [
               "template_id",
@@ -4799,7 +4799,7 @@
           },
           "invitation": {
             "type": "object",
-            "description": "Apple Messages for Business invitation. Sends an Apple-managed notification template (Live Layout) that invites the customer into a business chat. Addressed to a phone number (`tel:+E164`) rather than an opaque Apple Messages for Business id. Requires prior Invitations approval from Apple and explicit customer opt-in.",
+            "description": "Apple Messages for Business invitation. Sends an Apple-managed notification template (Live Layout) that invites the customer into a business chat. Addressed to a phone number (`tel:+E164`) rather than an opaque Apple Messages for Business id. Requires explicit customer opt-in, and Business Invitations on for the business (`409 amb_invitations_not_enabled` otherwise).",
             "additionalProperties": true,
             "required": [
               "template_id",
