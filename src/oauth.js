@@ -41,6 +41,8 @@ export const MCP_SCOPES = [
   "numbers:manage",
   "calls:read",
   "calls:write",
+  "agents:read",
+  "agents:write",
 ];
 
 /** An OAuth protocol error, rendered as JSON for clients and HTML for browsers. */

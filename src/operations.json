@@ -8589,6 +8589,15 @@
                 "type": "string",
                 "maxLength": 4000,
                 "description": "`stream` only: sent as `Authorization: Bearer <auth_token>` when Blooio connects to `url`. Kept with the live call only and never returned."
+              },
+              "encoding": {
+                "type": "string",
+                "enum": [
+                  "PCMU",
+                  "L16"
+                ],
+                "default": "PCMU",
+                "description": "`softphone` only: the audio the browser takes, `PCMU` at 8 kHz or `L16` (little-endian) at 16 kHz."
               }
             },
             "required": [
@@ -8960,6 +8969,15 @@
                 "type": "string",
                 "maxLength": 4000,
                 "description": "`stream` only: sent as `Authorization: Bearer <auth_token>` when Blooio connects to `url`. Kept with the live call only and never returned."
+              },
+              "encoding": {
+                "type": "string",
+                "enum": [
+                  "PCMU",
+                  "L16"
+                ],
+                "default": "PCMU",
+                "description": "`softphone` only: the audio the browser takes, `PCMU` at 8 kHz or `L16` (little-endian) at 16 kHz."
               }
             },
             "required": [
@@ -9071,6 +9089,15 @@
                 "type": "string",
                 "maxLength": 4000,
                 "description": "`stream` only: sent as `Authorization: Bearer <auth_token>` when Blooio connects to `url`. Kept with the live call only and never returned."
+              },
+              "encoding": {
+                "type": "string",
+                "enum": [
+                  "PCMU",
+                  "L16"
+                ],
+                "default": "PCMU",
+                "description": "`softphone` only: the audio the browser takes, `PCMU` at 8 kHz or `L16` (little-endian) at 16 kHz."
               }
             },
             "required": [
@@ -9128,6 +9155,2703 @@
         "required": [
           "call_id",
           "digits"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_agents",
+      "operationId": "listAgents",
+      "description": "List agents\n\nEvery agent in the organization, oldest first. OAuth apps need `agents:read`.",
+      "annotations": {
+        "title": "List agents",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "method": "GET",
+      "path": "/agents",
+      "pathParams": [],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_agent",
+      "operationId": "createAgent",
+      "description": "Create an agent\n\nCreates an agent that is ready to configure and test. It has no channels, so it answers nobody until you give it one with `PUT /agents/{agentId}/channels/{channel}`. If creation fails, nothing is left behind.",
+      "annotations": {
+        "title": "Create an agent",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "method": "POST",
+      "path": "/agents",
+      "pathParams": [],
+      "queryParams": [],
+      "headerParams": [],
+      "body": {
+        "type": "json",
+        "fields": [
+          "name",
+          "business_name",
+          "website_url",
+          "capabilities",
+          "handoff_rules"
+        ],
+        "fileFields": []
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "What your team calls the agent. Customers don't see it.",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "business_name": {
+            "type": "string",
+            "description": "The business the agent speaks for."
+          },
+          "website_url": {
+            "type": "string",
+            "description": "Its website, which the agent starts reading right away.",
+            "format": "uri"
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What the agent can do. Leave it out for the defaults. Ones that need an integration can only be turned on later, once it is connected."
+          },
+          "handoff_rules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "When the agent hands off to a person. Leave it out for the defaults."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_agent",
+      "operationId": "getAgent",
+      "description": "Get an agent\n\nOne agent with everything `PATCH` can change. OAuth apps need `agents:read`.",
+      "annotations": {
+        "title": "Get an agent",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "method": "GET",
+      "path": "/agents/{agentId}",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          }
+        },
+        "required": [
+          "agent_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_agent",
+      "operationId": "updateAgent",
+      "description": "Update an agent\n\nChanges the fields you send and leaves the rest as they are. The agent uses the new version from its next message. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Update an agent",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "method": "PATCH",
+      "path": "/agents/{agentId}",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": {
+        "type": "json",
+        "fields": [
+          "name",
+          "assistant_name",
+          "custom_instructions",
+          "capabilities",
+          "handoff_rules",
+          "team_hours",
+          "reply_within",
+          "flow_only",
+          "custom_tools"
+        ],
+        "fileFields": []
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "name": {
+            "type": "string",
+            "description": "What your team calls the agent. Customers don't see it.",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "assistant_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name the agent gives customers. `null` lets it answer as the business.",
+            "maxLength": 40
+          },
+          "custom_instructions": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How the agent should behave, in your own words, on top of what Blooio already tells it. `null` clears it.",
+            "maxLength": 4000
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ids of what the agent can do, from the agent's options. The list replaces the saved one. Capabilities with `locked: true` stay on."
+          },
+          "handoff_rules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ids of when the agent hands off to a person, from the agent's options. The list replaces the saved one. Rules with `locked: true` stay on."
+          },
+          "team_hours": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "time_zone": {
+                    "type": "string",
+                    "description": "IANA time zone, such as `America/New_York`."
+                  },
+                  "days": {
+                    "type": "object",
+                    "description": "Up to 3 windows for each day the team works, keyed `mon` to `sun`. At least one day needs a window.",
+                    "additionalProperties": {
+                      "type": "array"
+                    }
+                  }
+                },
+                "required": [
+                  "time_zone",
+                  "days"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When a person can take over. While the team is away, the agent tells customers who ask for a person when it's back. `null` clears it."
+          },
+          "reply_within": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How soon your team commits to replying after a handoff, which the agent tells the customer. `null` promises nothing.",
+            "enum": [
+              "15_minutes",
+              "1_hour",
+              "2_hours",
+              "4_hours",
+              "1_business_day",
+              null
+            ]
+          },
+          "flow_only": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Capabilities the agent may use only inside a flow, never on its own. Each needs a flow that is turned on and does it."
+          },
+          "custom_tools": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source_kind": {
+                  "type": "string",
+                  "description": "The connected account's `provider`.",
+                  "enum": [
+                    "mcp",
+                    "http_tool"
+                  ]
+                },
+                "connection_id": {
+                  "type": "string"
+                },
+                "remote_name": {
+                  "type": "string",
+                  "description": "Which of the account's `tools`. Required for `mcp`; an `http_tool` account has one."
+                },
+                "risk_tier": {
+                  "type": "string",
+                  "description": "`read` only looks things up, `reversible` changes something the customer can have undone, and `committed` does something that can't be taken back, so the agent asks the customer first. Defaults to what the tool declares.",
+                  "enum": [
+                    "read",
+                    "reversible",
+                    "committed"
+                  ]
+                },
+                "invocation_mode": {
+                  "type": "string",
+                  "description": "`flow_only` keeps the agent from using it outside a flow.",
+                  "enum": [
+                    "anytime",
+                    "flow_only"
+                  ],
+                  "default": "anytime"
+                },
+                "param_bindings": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object"
+                  },
+                  "description": "Parameters filled in for the agent, by name: with who the customer is, or a value of yours. The agent never sees or chooses these."
+                },
+                "output_fields": {
+                  "type": "array",
+                  "description": "What later flow steps can read from its answer."
+                },
+                "reads_personal_records": {
+                  "type": "boolean",
+                  "description": "Whether its answers hold a customer's own data."
+                },
+                "confirmation_template": {
+                  "type": "string",
+                  "description": "What the agent asks before it runs a `committed` tool. `{{name}}` puts in a parameter's value.",
+                  "maxLength": 300
+                },
+                "keep_pinned": {
+                  "type": "boolean",
+                  "default": true,
+                  "writeOnly": true,
+                  "description": "A saved tool keeps the description and parameters it was saved with, even when the server changes them. Send `false` to take the new ones."
+                },
+                "tool_name": {
+                  "type": "string",
+                  "description": "What a flow step calls it.",
+                  "readOnly": true
+                },
+                "server_label": {
+                  "type": "string",
+                  "description": "The account it comes from.",
+                  "readOnly": true
+                },
+                "label": {
+                  "type": "string",
+                  "readOnly": true
+                },
+                "description": {
+                  "type": "string",
+                  "readOnly": true
+                },
+                "input_schema": {
+                  "type": "object",
+                  "description": "What the tool takes."
+                },
+                "version": {
+                  "type": "string",
+                  "readOnly": true
+                }
+              },
+              "required": [
+                "source_kind",
+                "connection_id"
+              ]
+            },
+            "maxItems": 12,
+            "description": "Tools from your own MCP servers and HTTP endpoints. The list replaces the saved one."
+          }
+        },
+        "required": [
+          "agent_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_agent",
+      "operationId": "deleteAgent",
+      "description": "Delete an agent\n\nThe agent stops answering right away, and its channels are free to give to another. Blooio keeps the record, so support can restore it. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Delete an agent",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "method": "DELETE",
+      "path": "/agents/{agentId}",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          }
+        },
+        "required": [
+          "agent_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_agent_options",
+      "operationId": "getAgentOptions",
+      "description": "List an agent's options\n\nEvery capability, handoff rule, flow step, and flow template this agent can use, and what each still needs connected. OAuth apps need `agents:read`.",
+      "annotations": {
+        "title": "List an agent's options",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "method": "GET",
+      "path": "/agents/{agentId}/options",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          }
+        },
+        "required": [
+          "agent_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "build_agent",
+      "operationId": "buildAgent",
+      "description": "Build with AI\n\nDescribe a change in words and get back the exact edits: configuration in the shape `PATCH /agents/{agentId}` takes, a flow in the shape `PUT .../flows/{flowId}` takes, and knowledge in the shape `POST .../knowledge` takes.",
+      "annotations": {
+        "title": "Build with AI",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "method": "POST",
+      "path": "/agents/{agentId}/build",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": {
+        "type": "json",
+        "fields": [
+          "message",
+          "history",
+          "apply",
+          "config"
+        ],
+        "fileFields": []
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "message": {
+            "type": "string",
+            "description": "What to change, or a question about the agent.",
+            "minLength": 1,
+            "maxLength": 500000
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "user",
+                    "assistant"
+                  ]
+                },
+                "content": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "role",
+                "content"
+              ]
+            },
+            "description": "The conversation so far, oldest first, when `message` continues one. The last 24 are used."
+          },
+          "apply": {
+            "type": "boolean",
+            "default": false,
+            "description": "Save the changes."
+          },
+          "config": {
+            "allOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "What your team calls the agent. Customers don't see it.",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "assistant_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "The name the agent gives customers. `null` lets it answer as the business.",
+                    "maxLength": 40
+                  },
+                  "custom_instructions": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "How the agent should behave, in your own words, on top of what Blooio already tells it. `null` clears it.",
+                    "maxLength": 4000
+                  },
+                  "capabilities": {
+                    "type": "array",
+                    "description": "Ids of what the agent can do, from the agent's options. The list replaces the saved one. Capabilities with `locked: true` stay on."
+                  },
+                  "handoff_rules": {
+                    "type": "array",
+                    "description": "Ids of when the agent hands off to a person, from the agent's options. The list replaces the saved one. Rules with `locked: true` stay on."
+                  },
+                  "team_hours": {
+                    "description": "When a person can take over. While the team is away, the agent tells customers who ask for a person when it's back. `null` clears it."
+                  },
+                  "reply_within": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "How soon your team commits to replying after a handoff, which the agent tells the customer. `null` promises nothing.",
+                    "enum": [
+                      "15_minutes",
+                      "1_hour",
+                      "2_hours",
+                      "4_hours",
+                      "1_business_day",
+                      null
+                    ]
+                  },
+                  "flow_only": {
+                    "type": "array",
+                    "description": "Capabilities the agent may use only inside a flow, never on its own. Each needs a flow that is turned on and does it."
+                  },
+                  "custom_tools": {
+                    "type": "array",
+                    "description": "Tools from your own MCP servers and HTTP endpoints. The list replaces the saved one."
+                  }
+                },
+                "description": "Fields left out stay as they are."
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "flows": {
+                    "type": "array"
+                  }
+                }
+              }
+            ],
+            "description": "Edits you haven't saved, to build on top of instead of the saved configuration. Can't be sent with `apply: true`."
+          }
+        },
+        "required": [
+          "agent_id",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "test_agent",
+      "operationId": "testAgent",
+      "description": "Test an agent\n\nSends the agent a customer's message and returns what it would answer. Nothing reaches a customer, and nothing is booked, charged, or written to an integration. A handoff opens a real case marked as a test.",
+      "annotations": {
+        "title": "Test an agent",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "method": "POST",
+      "path": "/agents/{agentId}/test",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": {
+        "type": "json",
+        "fields": [
+          "message",
+          "state",
+          "channel_type",
+          "selected_option_ids",
+          "run_read_only_tools",
+          "flow_start",
+          "flow_outcome",
+          "stream"
+        ],
+        "fileFields": []
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "message": {
+            "type": "string",
+            "description": "What the customer says. Required unless you send `flow_start` or `flow_outcome`."
+          },
+          "state": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "The last answer's `state`. Leave it out to start a conversation."
+          },
+          "channel_type": {
+            "type": "string",
+            "description": "Answer as on this channel, instead of the one the agent is on.",
+            "enum": [
+              "amb",
+              "blooio",
+              "sms",
+              "whatsapp_business",
+              "rcs_business"
+            ]
+          },
+          "selected_option_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The options the customer tapped, when the last turn offered some."
+          },
+          "run_read_only_tools": {
+            "type": "boolean",
+            "default": false,
+            "description": "Let the agent really look things up in its connected accounts. It still changes nothing."
+          },
+          "flow_start": {
+            "type": "string",
+            "description": "Id of a flow that starts by the clock, to start it now instead of sending a message."
+          },
+          "flow_outcome": {
+            "type": "object",
+            "properties": {
+              "flow_id": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "flow_id",
+              "outcome"
+            ],
+            "description": "What happened to a step that is waiting, such as a payment going through, instead of sending a message."
+          },
+          "stream": {
+            "type": "boolean",
+            "default": false,
+            "description": "Answer with server-sent events."
+          }
+        },
+        "required": [
+          "agent_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_agent_flows",
+      "operationId": "listAgentFlows",
+      "description": "List an agent's flows\n\nEvery flow, whether it's on or off. OAuth apps need `agents:read`.",
+      "annotations": {
+        "title": "List an agent's flows",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "method": "GET",
+      "path": "/agents/{agentId}/flows",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          }
+        },
+        "required": [
+          "agent_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "put_agent_flow",
+      "operationId": "putAgentFlow",
+      "description": "Add or replace a flow\n\nSaves the whole flow under the id in the path, and leaves the agent's other flows alone. An agent has at most 10. A flow that isn't finished is saved while `enabled` is `false`; turning it on checks all of it. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Add or replace a flow",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "method": "PUT",
+      "path": "/agents/{agentId}/flows/{flowId}",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        },
+        {
+          "name": "flowId",
+          "arg": "flow_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": {
+        "type": "json",
+        "fields": [
+          "id",
+          "name",
+          "enabled",
+          "start",
+          "quiet",
+          "instructions",
+          "first",
+          "steps",
+          "start_position"
+        ],
+        "fileFields": []
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "flow_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,39}$",
+            "description": "The flow's id, which you choose: a lowercase letter, then up to 39 lowercase letters, digits, or underscores."
+          },
+          "id": {
+            "type": "string",
+            "description": "Unique within the agent."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "enabled": {
+            "type": "boolean",
+            "default": true,
+            "description": "An agent only runs flows that are turned on. One that isn't finished can be saved only while `false`."
+          },
+          "start": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "When the flow begins. `starts` is `when_asked` (the customer's message calls for it), `new_conversation`, `from_entry_point`, `on_schedule`, or `when_quiet`; each takes the settings listed in the agent's options."
+          },
+          "quiet": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "What happens when the customer stops answering partway."
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the agent should do while the flow runs.",
+            "maxLength": 4000
+          },
+          "first": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Id of the first step."
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Unique within the flow, in the same form as a flow id."
+                },
+                "type": {
+                  "type": "string",
+                  "description": "A block `type` from the agent's options, such as `talk`, `branch`, `wait`, or `handoff`."
+                },
+                "label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Shown in the dashboard.",
+                  "maxLength": 120
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "description": "The step's settings, which its block's `config` lists."
+                },
+                "bindings": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object"
+                  },
+                  "description": "Where each input comes from: `{ \"source\": \"customer\" }`, `{ \"source\": \"flow\", \"node\": \"<step id>\", \"key\": \"<output>\" }`, or `{ \"source\": \"config\", \"value\": ... }`."
+                },
+                "only_if": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A condition in words. The step is skipped when it doesn't hold.",
+                  "maxLength": 300
+                },
+                "on_failure": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "What to do when the step fails and its `failed` path leads nowhere.",
+                  "enum": [
+                    "ask_again",
+                    "hand_off",
+                    "end",
+                    null
+                  ]
+                },
+                "next": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "The step each path leads to: `next` once the step is done, `failed` when it fails, and a branch's own path ids plus `otherwise`. A path left out ends the flow."
+                },
+                "position": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "description": "Where the dashboard draws the step."
+                }
+              },
+              "required": [
+                "id",
+                "type"
+              ]
+            },
+            "maxItems": 40,
+            "description": "Steps linked by id into a tree. Two paths can't lead to the same step."
+          },
+          "start_position": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Where the dashboard draws Start. Leave it out to have it laid out for you."
+          }
+        },
+        "required": [
+          "agent_id",
+          "flow_id",
+          "name",
+          "steps"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_agent_flow",
+      "operationId": "deleteAgentFlow",
+      "description": "Delete a flow\n\nConversations already in the flow finish the version they started on. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Delete a flow",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "method": "DELETE",
+      "path": "/agents/{agentId}/flows/{flowId}",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        },
+        {
+          "name": "flowId",
+          "arg": "flow_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "flow_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,39}$",
+            "description": "The flow's id, which you choose: a lowercase letter, then up to 39 lowercase letters, digits, or underscores."
+          }
+        },
+        "required": [
+          "agent_id",
+          "flow_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "save_agent_knowledge",
+      "operationId": "saveAgentKnowledge",
+      "description": "Save proposed knowledge\n\nSaves the `changes.knowledge` a build returned, as it came or after you edited it. Facts saved here are approved. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Save proposed knowledge",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "method": "POST",
+      "path": "/agents/{agentId}/knowledge",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": {
+        "type": "json",
+        "fields": [
+          "facts_upsert",
+          "facts_remove",
+          "documents",
+          "urls"
+        ],
+        "fileFields": []
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "facts_upsert": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fact_type": {
+                  "type": "string",
+                  "enum": [
+                    "name",
+                    "description",
+                    "hours",
+                    "address",
+                    "phone",
+                    "email",
+                    "website",
+                    "service",
+                    "category",
+                    "payment_option",
+                    "social_link",
+                    "other",
+                    "license",
+                    "service_area",
+                    "policy",
+                    "founded",
+                    "pricing",
+                    "location"
+                  ]
+                },
+                "fact_key": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+                },
+                "fact_value": {
+                  "not": {
+                    "type": "null"
+                  },
+                  "description": "Non-null JSON, up to 4,000 characters when serialized. Use non-empty text or a location object."
+                }
+              },
+              "required": [
+                "fact_type",
+                "fact_key",
+                "fact_value"
+              ]
+            },
+            "maxItems": 60,
+            "description": "Facts to add, or to replace by `fact_key`."
+          },
+          "facts_remove": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 60,
+            "description": "The `fact_key` of each fact to remove."
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "content": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500000
+                }
+              },
+              "required": [
+                "title",
+                "content"
+              ]
+            },
+            "maxItems": 10,
+            "description": "Text to learn from."
+          },
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "maxLength": 2000
+                },
+                "label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "url"
+              ]
+            },
+            "maxItems": 10,
+            "description": "Pages to read."
+          }
+        },
+        "required": [
+          "agent_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_agent_knowledge_sources",
+      "operationId": "listAgentKnowledgeSources",
+      "description": "List knowledge sources\n\nThe pages and documents the agent answers from. OAuth apps need `agents:read`.",
+      "annotations": {
+        "title": "List knowledge sources",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "method": "GET",
+      "path": "/agents/{agentId}/knowledge/sources",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          }
+        },
+        "required": [
+          "agent_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "add_agent_knowledge_source",
+      "operationId": "addAgentKnowledgeSource",
+      "description": "Add a knowledge source\n\nAdds a page to read or text to learn. It's read in the background: check the source until its `status` is `ready`. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Add a knowledge source",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "method": "POST",
+      "path": "/agents/{agentId}/knowledge/sources",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": {
+        "type": "json",
+        "fields": [
+          "type",
+          "url",
+          "display_name",
+          "title",
+          "content"
+        ],
+        "fileFields": []
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "url",
+              "document"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "description": "The page. Required for a `url`.",
+            "format": "uri"
+          },
+          "display_name": {
+            "type": "string",
+            "description": "What to call a `url`."
+          },
+          "title": {
+            "type": "string",
+            "description": "What to call a `document`."
+          },
+          "content": {
+            "type": "string",
+            "description": "The text. Required for a `document`.",
+            "maxLength": 500000
+          }
+        },
+        "required": [
+          "agent_id",
+          "type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_agent_knowledge_source",
+      "operationId": "getAgentKnowledgeSource",
+      "description": "Get a knowledge source\n\nOne source, with how its latest read went in `ingestion`. OAuth apps need `agents:read`.",
+      "annotations": {
+        "title": "Get a knowledge source",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "method": "GET",
+      "path": "/agents/{agentId}/knowledge/sources/{sourceId}",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        },
+        {
+          "name": "sourceId",
+          "arg": "source_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "source_id": {
+            "type": "string",
+            "description": "Unique identifier of the knowledge source."
+          }
+        },
+        "required": [
+          "agent_id",
+          "source_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_agent_knowledge_source",
+      "operationId": "deleteAgentKnowledgeSource",
+      "description": "Delete a knowledge source\n\nThe agent stops using it right away. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Delete a knowledge source",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "method": "DELETE",
+      "path": "/agents/{agentId}/knowledge/sources/{sourceId}",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        },
+        {
+          "name": "sourceId",
+          "arg": "source_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "source_id": {
+            "type": "string",
+            "description": "Unique identifier of the knowledge source."
+          }
+        },
+        "required": [
+          "agent_id",
+          "source_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "refresh_agent_knowledge_source",
+      "operationId": "refreshAgentKnowledgeSource",
+      "description": "Refresh a knowledge source\n\nReads the source again. The agent keeps using what it had until the new read is done. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Refresh a knowledge source",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "method": "POST",
+      "path": "/agents/{agentId}/knowledge/sources/{sourceId}/refresh",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        },
+        {
+          "name": "sourceId",
+          "arg": "source_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "source_id": {
+            "type": "string",
+            "description": "Unique identifier of the knowledge source."
+          }
+        },
+        "required": [
+          "agent_id",
+          "source_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_agent_facts",
+      "operationId": "listAgentFacts",
+      "description": "List business facts\n\nWhat the agent knows about the business, including facts waiting for your approval. OAuth apps need `agents:read`.",
+      "annotations": {
+        "title": "List business facts",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "method": "GET",
+      "path": "/agents/{agentId}/knowledge/facts",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          }
+        },
+        "required": [
+          "agent_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_agent_fact",
+      "operationId": "createAgentFact",
+      "description": "Add a business fact\n\nAdds a fact, already approved, that the agent uses from its next message. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Add a business fact",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "method": "POST",
+      "path": "/agents/{agentId}/knowledge/facts",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": {
+        "type": "json",
+        "fields": [
+          "fact_type",
+          "label",
+          "value"
+        ],
+        "fileFields": []
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "fact_type": {
+            "allOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "name",
+                  "description",
+                  "hours",
+                  "address",
+                  "phone",
+                  "email",
+                  "website",
+                  "service",
+                  "category",
+                  "payment_option",
+                  "social_link",
+                  "other",
+                  "license",
+                  "service_area",
+                  "policy",
+                  "founded",
+                  "pricing",
+                  "location"
+                ]
+              }
+            ],
+            "default": "other",
+            "description": "What kind of fact it is."
+          },
+          "label": {
+            "type": "string",
+            "description": "What the fact is, such as `Parking`.",
+            "maxLength": 120
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              },
+              {
+                "type": "object",
+                "additionalProperties": true
+              }
+            ],
+            "description": "Text of up to 2,000 characters, or an object of that size for a `location`."
+          }
+        },
+        "required": [
+          "agent_id",
+          "label",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_agent_fact",
+      "operationId": "updateAgentFact",
+      "description": "Correct or approve a business fact\n\nSend `value` to correct the fact, which also approves it, or `approval_state: \"approved\"` to accept it as it is. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Correct or approve a business fact",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "method": "PATCH",
+      "path": "/agents/{agentId}/knowledge/facts/{factId}",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        },
+        {
+          "name": "factId",
+          "arg": "fact_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": {
+        "type": "json",
+        "fields": [
+          "value",
+          "approval_state"
+        ],
+        "fileFields": []
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "fact_id": {
+            "type": "string",
+            "description": "Unique identifier of the business fact. It stays the same when the fact is corrected."
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              },
+              {
+                "type": "object",
+                "additionalProperties": true
+              }
+            ],
+            "description": "Text of up to 2,000 characters, or an object of that size for a `location`."
+          },
+          "approval_state": {
+            "type": "string",
+            "enum": [
+              "approved"
+            ]
+          }
+        },
+        "required": [
+          "agent_id",
+          "fact_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_agent_fact",
+      "operationId": "deleteAgentFact",
+      "description": "Delete a business fact\n\nThe agent stops using it right away. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Delete a business fact",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "method": "DELETE",
+      "path": "/agents/{agentId}/knowledge/facts/{factId}",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        },
+        {
+          "name": "factId",
+          "arg": "fact_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "fact_id": {
+            "type": "string",
+            "description": "Unique identifier of the business fact. It stays the same when the fact is corrected."
+          }
+        },
+        "required": [
+          "agent_id",
+          "fact_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_agent_channels",
+      "operationId": "listAgentChannels",
+      "description": "List an agent's channels\n\nThe channels the agent answers on. OAuth apps need `agents:read`.",
+      "annotations": {
+        "title": "List an agent's channels",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "method": "GET",
+      "path": "/agents/{agentId}/channels",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          }
+        },
+        "required": [
+          "agent_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "assign_agent_channel",
+      "operationId": "assignAgentChannel",
+      "description": "Put an agent on a channel\n\nThe agent starts answering everyone who writes to the channel. A phone number brings every channel on it. A channel has one owner, so one that already has another is refused unless you send `reassign=true`. Repeating the request changes nothing. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Put an agent on a channel",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "method": "PUT",
+      "path": "/agents/{agentId}/channels/{channel}",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        },
+        {
+          "name": "channel",
+          "arg": "channel"
+        }
+      ],
+      "queryParams": [
+        "reassign"
+      ],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "channel": {
+            "type": "string",
+            "description": "The channel reference — the same three forms `from` accepts: a phone number (URL-encode `+` as `%2B`), a channel alias, or the exact channel id (`ch_...`)."
+          },
+          "reassign": {
+            "type": "boolean",
+            "default": false,
+            "description": "Send `true` to take the channel from whoever owns it now: another agent, an API key, or an integration."
+          }
+        },
+        "required": [
+          "agent_id",
+          "channel"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "remove_agent_channel",
+      "operationId": "removeAgentChannel",
+      "description": "Take an agent off a channel\n\nThe agent stops answering there. Take it off every channel to pause it. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Take an agent off a channel",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "method": "DELETE",
+      "path": "/agents/{agentId}/channels/{channel}",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        },
+        {
+          "name": "channel",
+          "arg": "channel"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "channel": {
+            "type": "string",
+            "description": "The channel reference — the same three forms `from` accepts: a phone number (URL-encode `+` as `%2B`), a channel alias, or the exact channel id (`ch_...`)."
+          }
+        },
+        "required": [
+          "agent_id",
+          "channel"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_agent_connections",
+      "operationId": "listAgentConnections",
+      "description": "List the accounts an agent can use\n\nThe calendars, stores, spreadsheets, and tool servers your team has connected, and what the agent can use each for. Connecting an account means signing in to it, so that happens in the dashboard. The agent uses nothing from an account until you give it a calendar, a resource, a Square account, or a custom tool. OAuth apps need `agents:read`.",
+      "annotations": {
+        "title": "List the accounts an agent can use",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "method": "GET",
+      "path": "/agents/{agentId}/connections",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          }
+        },
+        "required": [
+          "agent_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_agent_calendars",
+      "operationId": "listAgentCalendars",
+      "description": "List an agent's calendars\n\nThe calendars the agent checks and books on. OAuth apps need `agents:read`.",
+      "annotations": {
+        "title": "List an agent's calendars",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "method": "GET",
+      "path": "/agents/{agentId}/calendars",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          }
+        },
+        "required": [
+          "agent_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "add_agent_calendar",
+      "operationId": "addAgentCalendar",
+      "description": "Give an agent a calendar\n\nLets the agent use one calendar of a connected account. Find its `resource_id` with [List calendars it can add](https://docs.blooio.com/reference/v4/agents/listAvailableAgentCalendars). OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Give an agent a calendar",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "method": "POST",
+      "path": "/agents/{agentId}/calendars",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": {
+        "type": "json",
+        "fields": [
+          "provider",
+          "connection_id",
+          "resource_id",
+          "alias",
+          "usage_role",
+          "is_default",
+          "config"
+        ],
+        "fileFields": []
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "provider": {
+            "type": "string"
+          },
+          "connection_id": {
+            "type": "string"
+          },
+          "resource_id": {
+            "type": "string"
+          },
+          "alias": {
+            "type": "string",
+            "description": "A short name, unique within the agent: up to 31 lowercase letters, digits, hyphens, or underscores.",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,30}$"
+          },
+          "usage_role": {
+            "type": "string",
+            "description": "`availability` only reads when it's busy, `booking` only books on it, and `both` does both.",
+            "enum": [
+              "availability",
+              "booking",
+              "both"
+            ]
+          },
+          "is_default": {
+            "type": "boolean",
+            "default": false
+          },
+          "config": {
+            "type": "object",
+            "properties": {
+              "timezone": {
+                "type": "string",
+                "description": "IANA time zone. Taken from the calendar when you add it without one."
+              },
+              "default_duration_minutes": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 480
+              },
+              "buffer_minutes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 240,
+                "description": "Time kept free around each appointment."
+              },
+              "minimum_notice_minutes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 43200,
+                "description": "How soon someone can book."
+              },
+              "booking_horizon_days": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 730,
+                "description": "How far ahead someone can book."
+              },
+              "working_hours": {
+                "type": "object",
+                "description": "When appointments can be booked."
+              }
+            },
+            "description": "Scheduling settings."
+          }
+        },
+        "required": [
+          "agent_id",
+          "provider",
+          "connection_id",
+          "resource_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_available_agent_calendars",
+      "operationId": "listAvailableAgentCalendars",
+      "description": "List calendars an agent can be given\n\nThe calendars of one connected account, read from the provider. OAuth apps need `agents:read`.",
+      "annotations": {
+        "title": "List calendars an agent can be given",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "method": "GET",
+      "path": "/agents/{agentId}/calendars/available",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [
+        "provider",
+        "connection_id"
+      ],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "provider": {
+            "type": "string",
+            "description": "The connected account's `provider`, from the agent's connections."
+          },
+          "connection_id": {
+            "type": "string",
+            "description": "The connected account's `id`, from the agent's connections."
+          }
+        },
+        "required": [
+          "agent_id",
+          "provider",
+          "connection_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_agent_calendar",
+      "operationId": "updateAgentCalendar",
+      "description": "Change how an agent uses a calendar\n\nFields left out stay as they are, except that `config` replaces the saved one, so send its `timezone` too. `version` is the one you last read, so two people can't overwrite each other. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Change how an agent uses a calendar",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "method": "PATCH",
+      "path": "/agents/{agentId}/calendars/{calendarId}",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        },
+        {
+          "name": "calendarId",
+          "arg": "calendar_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": {
+        "type": "json",
+        "fields": [
+          "version",
+          "alias",
+          "usage_role",
+          "is_default",
+          "config"
+        ],
+        "fileFields": []
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "calendar_id": {
+            "type": "string",
+            "description": "Unique identifier of a calendar the agent uses."
+          },
+          "version": {
+            "type": "integer"
+          },
+          "alias": {
+            "type": "string",
+            "description": "A short name, unique within the agent: up to 31 lowercase letters, digits, hyphens, or underscores.",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,30}$"
+          },
+          "usage_role": {
+            "type": "string",
+            "description": "`availability` only reads when it's busy, `booking` only books on it, and `both` does both.",
+            "enum": [
+              "availability",
+              "booking",
+              "both"
+            ]
+          },
+          "is_default": {
+            "type": "boolean"
+          },
+          "config": {
+            "type": "object",
+            "properties": {
+              "timezone": {
+                "type": "string",
+                "description": "IANA time zone. Taken from the calendar when you add it without one."
+              },
+              "default_duration_minutes": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 480
+              },
+              "buffer_minutes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 240,
+                "description": "Time kept free around each appointment."
+              },
+              "minimum_notice_minutes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 43200,
+                "description": "How soon someone can book."
+              },
+              "booking_horizon_days": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 730,
+                "description": "How far ahead someone can book."
+              },
+              "working_hours": {
+                "type": "object",
+                "description": "When appointments can be booked."
+              }
+            },
+            "description": "Scheduling settings."
+          }
+        },
+        "required": [
+          "agent_id",
+          "calendar_id",
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "remove_agent_calendar",
+      "operationId": "removeAgentCalendar",
+      "description": "Take a calendar from an agent\n\nThe agent stops checking and booking on it. Appointments already on it stay. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Take a calendar from an agent",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "method": "DELETE",
+      "path": "/agents/{agentId}/calendars/{calendarId}",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        },
+        {
+          "name": "calendarId",
+          "arg": "calendar_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "calendar_id": {
+            "type": "string",
+            "description": "Unique identifier of a calendar the agent uses."
+          }
+        },
+        "required": [
+          "agent_id",
+          "calendar_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_agent_resources",
+      "operationId": "listAgentResources",
+      "description": "List an agent's resources\n\nThe stores, spreadsheets, and business accounts the agent looks things up in and changes. OAuth apps need `agents:read`.",
+      "annotations": {
+        "title": "List an agent's resources",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "method": "GET",
+      "path": "/agents/{agentId}/resources",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          }
+        },
+        "required": [
+          "agent_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "save_agent_resource",
+      "operationId": "saveAgentResource",
+      "description": "Give an agent a resource\n\nLets the agent use one resource of a connected account, or changes how it uses one it already has. Find its `resource_id` with [List resources it can add](https://docs.blooio.com/reference/v4/agents/listAvailableAgentResources). What the agent then does with it depends on its capabilities and flows. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Give an agent a resource",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "method": "POST",
+      "path": "/agents/{agentId}/resources",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": {
+        "type": "json",
+        "fields": [
+          "provider",
+          "connection_id",
+          "resource_id",
+          "alias",
+          "usage_role",
+          "config"
+        ],
+        "fileFields": []
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "provider": {
+            "type": "string"
+          },
+          "connection_id": {
+            "type": "string"
+          },
+          "resource_id": {
+            "type": "string"
+          },
+          "alias": {
+            "type": "string",
+            "description": "A short name, unique within the agent: up to 31 lowercase letters, digits, hyphens, or underscores.",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,30}$"
+          },
+          "usage_role": {
+            "type": "string",
+            "description": "`read` looks things up. `write` can also make changes, once the customer confirms.",
+            "enum": [
+              "read",
+              "write"
+            ]
+          },
+          "config": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Google Sheets needs `identity` (`email` or `phone`), `lookup_column` (the column that holds it), `action_column` (an empty column Blooio writes its action ids to), and `columns` (the ones the agent can see). Toast takes `accept_unpaid`, whether orders can be paid for at pickup. Other providers take nothing."
+          }
+        },
+        "required": [
+          "agent_id",
+          "provider",
+          "connection_id",
+          "resource_id",
+          "alias",
+          "usage_role"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_available_agent_resources",
+      "operationId": "listAvailableAgentResources",
+      "description": "List resources an agent can be given\n\nWhat one connected account offers, read from the provider. Google Sheets lists spreadsheets in `files` first; send one back as `file_id` to list its tabs. OAuth apps need `agents:read`.",
+      "annotations": {
+        "title": "List resources an agent can be given",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "method": "GET",
+      "path": "/agents/{agentId}/resources/available",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [
+        "provider",
+        "connection_id",
+        "file_id",
+        "page_token"
+      ],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "provider": {
+            "type": "string",
+            "description": "The connected account's `provider`, from the agent's connections."
+          },
+          "connection_id": {
+            "type": "string",
+            "description": "The connected account's `id`, from the agent's connections."
+          },
+          "file_id": {
+            "type": "string",
+            "description": "A Google Sheets file, to list its tabs."
+          },
+          "page_token": {
+            "type": "string",
+            "description": "The `next_page_token` of the last page of files."
+          }
+        },
+        "required": [
+          "agent_id",
+          "provider",
+          "connection_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "remove_agent_resource",
+      "operationId": "removeAgentResource",
+      "description": "Take a resource from an agent\n\nThe agent stops using it. Nothing changes at the provider. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Take a resource from an agent",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "method": "DELETE",
+      "path": "/agents/{agentId}/resources/{resourceId}",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        },
+        {
+          "name": "resourceId",
+          "arg": "resource_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "The `id` of a resource the agent uses, not the provider's `resource_id`."
+          }
+        },
+        "required": [
+          "agent_id",
+          "resource_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_agent_square_accounts",
+      "operationId": "listAgentSquareAccounts",
+      "description": "List an agent's Square accounts\n\nThe Square accounts whose menu, locations, and hours the agent knows. OAuth apps need `agents:read`.",
+      "annotations": {
+        "title": "List an agent's Square accounts",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "method": "GET",
+      "path": "/agents/{agentId}/square",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          }
+        },
+        "required": [
+          "agent_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_agent_square_catalog",
+      "operationId": "searchAgentSquareCatalog",
+      "description": "Search an agent's Square menu\n\nThe live menu, as the agent sees it. With no filter it returns the categories. OAuth apps need `agents:read`.",
+      "annotations": {
+        "title": "Search an agent's Square menu",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "method": "GET",
+      "path": "/agents/{agentId}/square/catalog",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [
+        "query",
+        "category"
+      ],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "query": {
+            "type": "string",
+            "description": "Words to look for."
+          },
+          "category": {
+            "type": "string",
+            "description": "A category's name."
+          }
+        },
+        "required": [
+          "agent_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "link_agent_square_account",
+      "operationId": "linkAgentSquareAccount",
+      "description": "Give an agent a Square account\n\nThe agent learns the account's locations and hours, and can search its menu. Its `catalog_lookup` capability turns on with it. Repeating the request reads the locations again. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Give an agent a Square account",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "method": "PUT",
+      "path": "/agents/{agentId}/square/{connectionId}",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        },
+        {
+          "name": "connectionId",
+          "arg": "connection_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "connection_id": {
+            "type": "string",
+            "description": "The `id` of a connected account, from the agent's connections."
+          }
+        },
+        "required": [
+          "agent_id",
+          "connection_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "unlink_agent_square_account",
+      "operationId": "unlinkAgentSquareAccount",
+      "description": "Take a Square account from an agent\n\nThe agent stops reading it. With no Square account left, the capabilities that need one turn off. Locations it already learned stay in its knowledge. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Take a Square account from an agent",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "method": "DELETE",
+      "path": "/agents/{agentId}/square/{connectionId}",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        },
+        {
+          "name": "connectionId",
+          "arg": "connection_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "connection_id": {
+            "type": "string",
+            "description": "The `id` of a connected account, from the agent's connections."
+          }
+        },
+        "required": [
+          "agent_id",
+          "connection_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_agent_handoffs",
+      "operationId": "listAgentHandoffs",
+      "description": "List an agent's handoffs\n\nThe conversations where the agent asked for a person. To hear about them as they happen, subscribe a webhook to the `handoff.*` events. OAuth apps need `agents:read`.",
+      "annotations": {
+        "title": "List an agent's handoffs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "method": "GET",
+      "path": "/agents/{agentId}/handoffs",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        }
+      ],
+      "queryParams": [
+        "status",
+        "urgency",
+        "source",
+        "sort",
+        "q",
+        "limit",
+        "cursor"
+      ],
+      "headerParams": [],
+      "body": null,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "open",
+              "acknowledged",
+              "resolved",
+              "all"
+            ],
+            "default": "all",
+            "description": "`active` is everything not resolved."
+          },
+          "urgency": {
+            "type": "string",
+            "enum": [
+              "urgent",
+              "normal",
+              "all"
+            ],
+            "default": "all",
+            "description": "How urgent it is."
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "customer",
+              "playground",
+              "all"
+            ],
+            "default": "all",
+            "description": "`playground` ones came from tests."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "priority",
+              "oldest",
+              "newest"
+            ],
+            "description": "The order to list them in. `priority` puts urgent ones first, and is the default for `status=active`. Otherwise it's `newest`."
+          },
+          "q": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Words, or a phone number, to look for."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50,
+            "description": "Maximum number of items to return per page. Must be between 1 and 200; defaults to 50. Combine with `cursor` to paginate."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Opaque pagination cursor. Pass the `next_cursor` value from a previous response to fetch the next page; omit it on the first request."
+          }
+        },
+        "required": [
+          "agent_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "acknowledge_agent_handoff",
+      "operationId": "acknowledgeAgentHandoff",
+      "description": "Acknowledge a handoff\n\nMarks it as taken. The agent keeps answering the customer. Repeating it changes nothing. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Acknowledge a handoff",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "method": "POST",
+      "path": "/agents/{agentId}/handoffs/{handoffId}/acknowledge",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        },
+        {
+          "name": "handoffId",
+          "arg": "handoff_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": {
+        "type": "json",
+        "fields": [
+          "owner"
+        ],
+        "fileFields": []
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "handoff_id": {
+            "type": "string",
+            "description": "Unique identifier of the handoff."
+          },
+          "owner": {
+            "type": "string",
+            "description": "Who is taking it.",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "agent_id",
+          "handoff_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "resolve_agent_handoff",
+      "operationId": "resolveAgentHandoff",
+      "description": "Resolve a handoff\n\nCloses it. Repeating it changes nothing. OAuth apps need `agents:write`.",
+      "annotations": {
+        "title": "Resolve a handoff",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "method": "POST",
+      "path": "/agents/{agentId}/handoffs/{handoffId}/resolve",
+      "pathParams": [
+        {
+          "name": "agentId",
+          "arg": "agent_id"
+        },
+        {
+          "name": "handoffId",
+          "arg": "handoff_id"
+        }
+      ],
+      "queryParams": [],
+      "headerParams": [],
+      "body": {
+        "type": "json",
+        "fields": [
+          "owner",
+          "resolution"
+        ],
+        "fileFields": []
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "Unique identifier of the agent, prefixed with `agent_`. Returned when you create an agent or by the List agents endpoint."
+          },
+          "handoff_id": {
+            "type": "string",
+            "description": "Unique identifier of the handoff."
+          },
+          "owner": {
+            "type": "string",
+            "description": "Who handled it.",
+            "maxLength": 2000
+          },
+          "resolution": {
+            "type": "string",
+            "description": "How it ended.",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "agent_id",
+          "handoff_id"
         ],
         "additionalProperties": false
       }
