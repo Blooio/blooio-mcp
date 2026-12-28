@@ -5005,7 +5005,8 @@
               "amb",
               "sms",
               "voice"
-            ]
+            ],
+            "description": "Constrain automatic/priority routing to one channel type. Mutually exclusive with `from`."
           },
           "hybrid": {
             "oneOf": [
@@ -5428,7 +5429,8 @@
             "description": "Scope the subscription to the lines this integration owns. Mutually exclusive with `api_key`."
           },
           "channel_id": {
-            "type": "string"
+            "type": "string",
+            "description": "Send only the events of this channel (`ch_...`). Omit it for every channel."
           },
           "channel_type": {
             "type": "string",
@@ -5441,7 +5443,8 @@
               "amb",
               "sms",
               "voice"
-            ]
+            ],
+            "description": "Send only the events of this type of channel. `whatsapp_business` includes WhatsApp calls; `voice` is phone calls only. Omit it for every type."
           },
           "api_version": {
             "allOf": [
@@ -5762,7 +5765,7 @@
     {
       "name": "list_events",
       "operationId": "listEvents",
-      "description": "List events\n\nUnified activity feed (message lifecycle, polls, groups, reactions, typing, payments, `safety.state_changed`, `safety.number_banned`). Filter by type, chat, or message.",
+      "description": "List events\n\nUnified activity feed (message lifecycle, polls, groups, reactions, typing, calls, payments, `safety.state_changed`, `safety.number_banned`). Filter by type, chat, or message.",
       "annotations": {
         "title": "List events",
         "readOnlyHint": true,
@@ -8491,7 +8494,7 @@
     {
       "name": "list_calls",
       "operationId": "listCalls",
-      "description": "List calls\n\nThe organization's calls, newest first. OAuth apps need `calls:read`.",
+      "description": "List calls\n\nThe organization's phone and WhatsApp calls, newest first. OAuth apps need `calls:read`.",
       "annotations": {
         "title": "List calls",
         "readOnlyHint": true,
@@ -8528,7 +8531,7 @@
     {
       "name": "place_call",
       "operationId": "placeCall",
-      "description": "Place a call\n\nCall `to` from one of the organization's Blooio Voice numbers. The call starts `ringing`; when the callee answers, `handler` takes its audio and `call.answered` fires. With an `agent` handler, the Blooio agent that owns `from` talks to the callee. The callee sees `from` unless `caller_id` names another number to show; the call's `caller_id` says which number it showed and its attestation. The number's voice setting `outbound.caller_id` doesn't change this: it only pre-selects the dashboard softphone. OAuth apps need `calls:write`.",
+      "description": "Place a call\n\nCall `to` from one of the organization's Blooio Voice numbers, or on WhatsApp from one of its WhatsApp Business numbers. The call starts `ringing`; when the callee answers, `handler` takes its audio and `call.answered` fires. With an `agent` handler, the Blooio agent that owns the number talks to the callee. On a phone call, the callee sees `from` unless `caller_id` names another number to show; the call's `caller_id` says which number it showed and its attestation. The number's voice setting `outbound.caller_id` doesn't change this: it only pre-selects the dashboard softphone. A WhatsApp call needs calls turned on for the number, a number from a country Meta lets businesses call from, and in most countries the callee's permission, which you ask for in the dashboard's softphone or with an approved call-permission template; see [WhatsApp calling](https://docs.blooio.com/guides/whatsapp-calling). OAuth apps need `calls:write`.",
       "annotations": {
         "title": "Place a call",
         "readOnlyHint": false,
@@ -8544,6 +8547,8 @@
         "type": "json",
         "fields": [
           "from",
+          "channel_id",
+          "channel_type",
           "to",
           "caller_id",
           "handler"
@@ -8555,7 +8560,19 @@
         "properties": {
           "from": {
             "type": "string",
-            "description": "One of the organization's Blooio Voice numbers, in E.164 format."
+            "description": "The number to call from, in E.164 format: one of the organization's Blooio Voice numbers, or for a WhatsApp call, one of its WhatsApp Business numbers. Required, except on a WhatsApp call placed by `channel_id`."
+          },
+          "channel_id": {
+            "type": "string",
+            "description": "WhatsApp calls only: the WhatsApp Business channel (`ch_...`) to call from, instead of `from`. When both are sent, `channel_id` counts."
+          },
+          "channel_type": {
+            "type": "string",
+            "enum": [
+              "voice",
+              "whatsapp_business"
+            ],
+            "description": "`voice` for a phone call, `whatsapp_business` for a WhatsApp call. Optional; when omitted, the number it's placed from decides, and one that is both places a phone call."
           },
           "to": {
             "type": "string",
@@ -8566,7 +8583,7 @@
               "string",
               "null"
             ],
-            "description": "The number the callee sees, in E.164 format: another of the organization's Blooio Voice numbers (A attestation) or one of its verified caller IDs (B attestation; see [Caller IDs](https://docs.blooio.com/reference/v4/caller-ids)). Optional; when omitted or `null`, the call shows `from`."
+            "description": "Phone calls only: the number the callee sees, in E.164 format: another of the organization's Blooio Voice numbers (A attestation) or one of its verified caller IDs (B attestation; see [Caller IDs](https://docs.blooio.com/reference/v4/caller-ids)). Optional; when omitted or `null`, the call shows `from`."
           },
           "handler": {
             "type": "object",
@@ -8578,7 +8595,8 @@
                   "stream",
                   "agent",
                   "softphone"
-                ]
+                ],
+                "description": "`stream`: your WebSocket server at `url`. `agent`: the Blooio agent that owns the call's number. `softphone`: from the dashboard only."
               },
               "url": {
                 "type": "string",
@@ -8606,7 +8624,6 @@
           }
         },
         "required": [
-          "from",
           "to",
           "handler"
         ],
@@ -8916,7 +8933,7 @@
     {
       "name": "answer_call",
       "operationId": "answerCall",
-      "description": "Answer a call\n\nAnswer an inbound call that's ringing, or take a call a Blooio agent handed off, with `handler`. The first answer wins; any later one gets `409 call_not_ringing`. OAuth apps need `calls:write`.",
+      "description": "Answer a call\n\nAnswer an inbound call that's ringing, or take a call a Blooio agent handed off, with `handler`. The first answer wins; any later one gets `409 call_not_ringing`, as does one that comes after the caller hung up. A ringing phone call comes back still `ringing`, and `call.answered` fires once the carrier connects it; a ringing WhatsApp call comes back `in_progress`. A handed-off call is `in_progress` already, and `call.answered` doesn't fire for it again. OAuth apps need `calls:write`.",
       "annotations": {
         "title": "Answer a call",
         "readOnlyHint": false,
@@ -8958,7 +8975,8 @@
                   "stream",
                   "agent",
                   "softphone"
-                ]
+                ],
+                "description": "`stream`: your WebSocket server at `url`. `agent`: the Blooio agent that owns the call's number. `softphone`: from the dashboard only."
               },
               "url": {
                 "type": "string",
@@ -8995,7 +9013,7 @@
     {
       "name": "hangup_call",
       "operationId": "hangupCall",
-      "description": "Hang up a call\n\nEnd a call. It ends once the carrier confirms, and `call.ended` fires. OAuth apps need `calls:write`.",
+      "description": "Hang up a call\n\nEnd a call, and `call.ended` fires. A phone call ends once the carrier confirms; a WhatsApp call comes back ended. OAuth apps need `calls:write`.",
       "annotations": {
         "title": "Hang up a call",
         "readOnlyHint": false,
@@ -9031,7 +9049,7 @@
     {
       "name": "transfer_call",
       "operationId": "transferCall",
-      "description": "Transfer a call\n\nMove a connected call to another handler, or to the phone number `to`, which takes it off Blooio once that number answers. A call a Blooio agent handed off can be transferred too. A transfer that fails partway, or a number that doesn't answer, leaves the call waiting for a teammate, as a handed-off call does. OAuth apps need `calls:write`.",
+      "description": "Transfer a call\n\nMove a connected call to another handler, or to the phone number `to`, which takes it off Blooio once that number answers. A WhatsApp call can only move to another handler. A call a Blooio agent handed off can be transferred too. A transfer that fails partway, or a number that doesn't answer, leaves the call waiting for a teammate, as a handed-off call does; a `stream` server that refuses the connection or can't be reached ends it with `media_stream_failed`. OAuth apps need `calls:write`.",
       "annotations": {
         "title": "Transfer a call",
         "readOnlyHint": false,
@@ -9078,7 +9096,8 @@
                   "stream",
                   "agent",
                   "softphone"
-                ]
+                ],
+                "description": "`stream`: your WebSocket server at `url`. `agent`: the Blooio agent that owns the call's number. `softphone`: from the dashboard only."
               },
               "url": {
                 "type": "string",
@@ -9114,7 +9133,7 @@
     {
       "name": "send_call_dtmf",
       "operationId": "sendCallDtmf",
-      "description": "Send DTMF\n\nPlay keypad tones into a connected call, to navigate a phone menu for example. OAuth apps need `calls:write`.",
+      "description": "Send DTMF\n\nPlay keypad tones into a connected phone call, to navigate a phone menu for example. OAuth apps need `calls:write`.",
       "annotations": {
         "title": "Send DTMF",
         "readOnlyHint": false,

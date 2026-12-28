@@ -82,7 +82,10 @@ function makeResolver(spec) {
     if (!node || typeof node !== "object") return node;
     if (node.$ref) {
       if (seen.has(node.$ref)) return {};
-      return resolveSchema(lookup(node.$ref), depth, new Set([...seen, node.$ref]));
+      const resolved = resolveSchema(lookup(node.$ref), depth, new Set([...seen, node.$ref]));
+      // A schema that doesn't describe itself is described where it's used.
+      if (resolved.description || !node.description) return resolved;
+      return { ...resolved, description: trimDescription(node.description, MAX_FIELD_DESCRIPTION) };
     }
     if (depth > MAX_NESTING && (node.properties || node.items || node.oneOf || node.anyOf || node.allOf)) {
       return {
