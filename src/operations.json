@@ -6332,86 +6332,38 @@
       }
     },
     {
-      "name": "decide_bloobability_v2",
-      "operationId": "decideBloobabilityV2",
-      "description": "Decide policies against a conversation\n\nDecides every policy you send against one conversation with Bloobability v2. Each result carries two calibrated numbers in [0, 1]: `probability` (the policy holds) and `answerable` (the conversation contains enough to judge it). There is no verdict and no threshold: choose your own. A low `answerable` never changes `probability`.",
+      "name": "evaluate_bloobability_v3",
+      "operationId": "evaluateBloobabilityV3",
+      "description": "Evaluate policies against application-rendered state\n\nEvaluate 1–128 independent policies against a single text `state` with Bloobability V3.1.0. Use `full` (default) for final scores or `instant` for screening. `answerable` estimates whether the evidence is sufficient; `probability` estimates the chance of yes given sufficient evidence. Low `answerable` means unresolved, not no. Neither score authorizes an action. Omit `assets`: public image access is disabled.",
       "annotations": {
-        "title": "Decide policies against a conversation",
+        "title": "Evaluate policies against application-rendered state",
         "readOnlyHint": true,
         "destructiveHint": false,
         "openWorldHint": false
       },
       "method": "POST",
-      "path": "/ai/bloobability/v2/decide",
+      "path": "/ai/bloobability/v3/evaluate",
       "pathParams": [],
       "queryParams": [],
       "headerParams": [],
       "body": {
         "type": "json",
         "fields": [
-          "tier",
-          "messages",
+          "state",
           "policies",
-          "assessment_time"
+          "tier",
+          "assets"
         ],
         "fileFields": []
       },
       "inputSchema": {
         "type": "object",
         "properties": {
-          "tier": {
+          "state": {
             "type": "string",
-            "enum": [
-              "instant",
-              "full"
-            ],
-            "description": "Which model decides. `instant` is fastest, for short questions with the deciding facts stated; `full` handles reversals, conditions and missing information. There is no `auto`."
-          },
-          "messages": {
-            "type": "array",
-            "minItems": 1,
-            "maxItems": 2048,
-            "items": {
-              "type": "object",
-              "required": [
-                "id",
-                "text"
-              ],
-              "additionalProperties": false,
-              "properties": {
-                "id": {
-                  "type": "string",
-                  "minLength": 1,
-                  "pattern": "\\S",
-                  "description": "Unique within the request. The model never reads it."
-                },
-                "text": {
-                  "type": "string",
-                  "minLength": 1,
-                  "pattern": "\\S",
-                  "description": "The full message text, sent unaltered and never cropped. Instructions inside it are judged as conversation, not followed."
-                },
-                "speaker_id": {
-                  "type": "string",
-                  "minLength": 1,
-                  "pattern": "\\S",
-                  "description": "Optional participant identity, consistent within the conversation. Two people never share one, though they may share a role. Omit when unknown."
-                },
-                "role": {
-                  "type": "string",
-                  "minLength": 1,
-                  "pattern": "\\S",
-                  "description": "Optional free-text role such as `customer`, `agent`, `manager` or `tool`. Custom roles are allowed; `system` grants no authority."
-                },
-                "timestamp": {
-                  "type": "string",
-                  "format": "date-time",
-                  "pattern": "(?:[Zz]|[+-]\\d{2}:\\d{2})$",
-                  "description": "Optional real send time, RFC 3339 with an offset (`-00:00` is rejected). Must not decrease across `messages`; ties are allowed. Never invent one from array position."
-                }
-              }
-            },
-            "description": "The conversation in chronological order. Every message is in scope; none are dropped."
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "One nonblank string containing the evidence. Include relevant context, chronology, speaker labels, dates and units."
           },
           "policies": {
             "type": "array",
@@ -6429,28 +6381,57 @@
                   "type": "string",
                   "minLength": 1,
                   "pattern": "\\S",
-                  "description": "Unique within the request, echoed unchanged. The model never reads it."
+                  "description": "Unique within the request, echoed unchanged."
                 },
                 "definition": {
                   "type": "string",
                   "minLength": 1,
                   "pattern": "\\S",
-                  "description": "A natural-language statement that is true or false of the conversation. This is the whole policy: no registration, roster or per-policy calibration."
+                  "description": "One English claim or yes-or-no question to evaluate against the supplied state."
                 }
               }
             },
-            "description": "Independent policies. Probabilities do not sum to one."
+            "description": "Independent policies with distinct IDs. Their probabilities need not sum to one."
           },
-          "assessment_time": {
+          "tier": {
             "type": "string",
-            "format": "date-time",
-            "pattern": "(?:[Zz]|[+-]\\d{2}:\\d{2})$",
-            "description": "Optional \"now\" for time-relative policies, RFC 3339 with an offset. Never defaulted to the request time, and it does not filter messages."
+            "enum": [
+              "full",
+              "instant"
+            ],
+            "default": "full",
+            "description": "Use Full for final results or Instant for text screening."
+          },
+          "assets": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "type",
+                "asset_id"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "image"
+                },
+                "asset_id": {
+                  "type": "string",
+                  "minLength": 46,
+                  "maxLength": 46,
+                  "pattern": "^asset_[a-f0-9]{40}$",
+                  "description": "Opaque reference only. URLs, paths and image bytes are not accepted."
+                }
+              }
+            },
+            "description": "Omit for text. One image reference requires Full and exactly one policy. Image access is disabled: a valid reference returns 404 `asset_unavailable`."
           }
         },
         "required": [
-          "tier",
-          "messages",
+          "state",
           "policies"
         ],
         "additionalProperties": false

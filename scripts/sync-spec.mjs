@@ -260,7 +260,7 @@ export const TOOL_ANNOTATIONS = {
   retry_ticket_reply: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
   lookup_phone_number: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
   batch_lookup_phone_numbers: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
-  decide_bloobability_v2: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  evaluate_bloobability_v3: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   list_org_numbers: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   buy_numbers: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
   search_available_numbers: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },

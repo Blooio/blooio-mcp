@@ -97,10 +97,10 @@ test("flagged tools advertise their real side effects", { skip: !existsSync(MONO
   assert.equal(sendChat.destructiveHint, true);
   assert.equal(sendChat.openWorldHint, true);
 
-  const decide = byName.get("decide_bloobability_v2").annotations;
-  assert.equal(decide.readOnlyHint, true);
-  assert.equal(decide.destructiveHint, false);
-  assert.equal(decide.openWorldHint, false);
+  const evaluate = byName.get("evaluate_bloobability_v3").annotations;
+  assert.equal(evaluate.readOnlyHint, true);
+  assert.equal(evaluate.destructiveHint, false);
+  assert.equal(evaluate.openWorldHint, false);
 
   const purchase = byName.get("purchase_blooio_numbers").annotations;
   assert.equal(purchase.readOnlyHint, false);
@@ -136,6 +136,44 @@ test("flagged tools advertise their real side effects", { skip: !existsSync(MONO
   assert.equal(blooioPurchase.readOnlyHint, true);
   assert.equal(blooioPurchase.destructiveHint, false);
   assert.equal(blooioPurchase.openWorldHint, true);
+});
+
+test("Bloobability exposes only V3 and forwards the state and unwrapped scores", async () => {
+  assert.ok(!TOOLS_BY_NAME.has("decide_bloobability_v1"));
+  assert.ok(!TOOLS_BY_NAME.has("decide_bloobability_v2"));
+  const tool = TOOLS_BY_NAME.get("evaluate_bloobability_v3");
+  const { properties, required } = tool.inputSchema;
+  assert.deepEqual(required, ["state", "policies"]);
+  assert.equal(properties.tier.default, "full");
+  assert.deepEqual(properties.tier.enum, ["full", "instant"]);
+  assert.equal(properties.policies.minItems, 1);
+  assert.equal(properties.policies.maxItems, 128);
+  assert.deepEqual(properties.policies.items.required, ["id", "definition"]);
+  assert.match(properties.assets.description, /asset_unavailable/);
+
+  const input = {
+    state: "Receiving report: The carton is crushed.",
+    policies: [{ id: "damage", definition: "The packaging is damaged." }],
+  };
+  const scores = {
+    tier: "full",
+    model_version: "bloobability-v3-full-92dcfa7acb1b58a2",
+    policies: [{ id: "damage", probability: 0.99, answerable: 0.99 }],
+  };
+  const result = await tool.run(input, (req) => {
+    assert.equal(req.method, "POST");
+    assert.equal(`${compiled.server}${req.path}`, "https://api.blooio.com/v4/ai/bloobability/v3/evaluate");
+    assert.equal(req.bodyType, "json");
+    assert.deepEqual(req.body, input);
+    return scores;
+  });
+  assert.deepEqual(result, scores);
+  const evaluate = op(tool.name);
+  const instant = { ...input, tier: "instant" };
+  assert.deepEqual(buildRequest(evaluate, instant).body, instant);
+  assert.throws(() => buildRequest(evaluate, { policies: input.policies }), /state/);
+  assert.throws(() => buildRequest(evaluate, { ...input, messages: [] }), /messages/);
+  assert.throws(() => buildRequest(evaluate, { ...input, assessment_time: "now" }), /assessment_time/);
 });
 
 test("send_message keeps its 4.0 arguments, including idempotencyKey", () => {
